@@ -1,0 +1,52 @@
+import { test, expect } from '@playwright/test';
+import { open, lit, pointOf } from './helpers.mjs';
+
+test('phone: nothing overflows and controls are big enough to tap', async ({ page }) => {
+  const problems = await open(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  for (const b of await page.locator('button:visible, input:visible').all()) {
+    const box = await b.boundingBox();
+    expect(box.height, await b.textContent()).toBeGreaterThanOrEqual(40);
+  }
+  expect((await lit(page)).share).toBeGreaterThan(0.004);
+  expect(problems).toEqual([]);
+});
+
+test('phone: tap a node, read the sheet, follow a link, close', async ({ page }) => {
+  const problems = await open(page, 'milky-way');
+  const p = await pointOf(page, 'folder:Research');
+  await page.touchscreen.tap(p.x, p.y);
+  await expect(page.locator('#panel-title')).toHaveText('Research');
+  const box = await page.locator('#panel').boundingBox(), { width, height } = page.viewportSize();
+  expect(box.width).toBe(width);
+  expect(box.y).toBeGreaterThan(height * 0.45); // the map stays visible above
+  await page.locator('#panel li button').first().tap();
+  await expect(page.locator('#panel-path')).toContainText('Research/');
+  await page.getByRole('button', { name: 'Close' }).tap();
+  await expect(page.locator('#panel')).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
+test('phone: change scene from the bar and search', async ({ page }) => {
+  const problems = await open(page);
+  await page.getByRole('button', { name: 'Atom', exact: true }).tap();
+  await expect(page.locator('#scene-name')).toHaveText('Atom');
+  await page.locator('#search').tap();
+  await page.keyboard.type('bakery');
+  await page.getByRole('option').first().tap();
+  await expect(page.locator('#panel-title')).toHaveText('Harbour Bakery');
+  expect(problems).toEqual([]);
+});
+
+test('phone: dragging turns the scene, pinching zooms', async ({ page }) => {
+  await open(page, 'saturn');
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, ...points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+  const camera = () => page.evaluate(() => { const c = window.secondBrain.view.camera; return { yaw: c.yaw, goal: c.goalDistance }; });
+  const a = await camera();
+  await touch('touchStart', [120, 400]); await touch('touchMove', [220, 400]); await touch('touchEnd');
+  const b = await camera();
+  expect(Math.abs(b.yaw - a.yaw)).toBeGreaterThan(0.3);
+  await touch('touchStart', [180, 400], [220, 400]); await touch('touchMove', [100, 400], [300, 400]); await touch('touchEnd');
+  expect((await camera()).goal).toBeLessThan(b.goal * 0.5);
+});
