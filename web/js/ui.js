@@ -160,14 +160,20 @@ export function createUI(first, view, { openNotes }) {
 
   /* the reader's own notes */
   const notice = $('#notice');
-  function say(text) { notice.hidden = !text; notice.firstElementChild.textContent = text; }
+  let fading;
+  function say(text, seconds) {
+    clearTimeout(fading);
+    notice.hidden = !text;
+    notice.firstElementChild.textContent = text;
+    if (seconds) fading = setTimeout(say, seconds * 1000, '');
+  }
   notice.lastElementChild.onclick = () => say('');
   $('#open-notes').onclick = async (e) => {
     const button = e.currentTarget;
     button.disabled = true;
     say('');
     try {
-      if (await openNotes(say)) say('These notes are in this page only. Reload it and they are gone.');
+      if (await openNotes(say)) say('These notes are in this page only. Reload it and they are gone.', 10);
     } catch (error) { say(error.message); }
     button.disabled = false;
   };
