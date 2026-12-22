@@ -1,0 +1,2370 @@
+{
+ "version": 1,
+ "name": "Fennmoor",
+ "home": "Index",
+ "notes": [
+  {
+   "id": "Customers/Courier ride-along notes",
+   "title": "Courier ride-along notes",
+   "folder": "Customers",
+   "path": "Customers/Courier ride-along notes.md",
+   "tags": [
+    "interview",
+    "fleet"
+   ],
+   "excerpt": "Eight hours, 61 stops, one flat. Latches opened 120 times. Everything about speed of loading starts here: Box latch redesign."
+  },
+  {
+   "id": "Customers/Customer register",
+   "title": "Customer register",
+   "folder": "Customers",
+   "path": "Customers/Customer register.md",
+   "tags": [
+    "support",
+    "data"
+   ],
+   "excerpt": "Name, frame number, phone. Nothing else, and deleted on request. Policy in Data we do not collect."
+  },
+  {
+   "id": "Customers/Customer stories",
+   "title": "Customer stories",
+   "folder": "Customers",
+   "path": "Customers/Customer stories.md",
+   "tags": [
+    "marketing",
+    "writing"
+   ],
+   "excerpt": "Written after a year of riding, never before. Harbour Bakery was the first, Green Lane Nursery is next."
+  },
+  {
+   "id": "Customers/Dealers",
+   "title": "Dealers",
+   "folder": "Customers",
+   "path": "Customers/Dealers.md",
+   "tags": [
+    "sales",
+    "partner"
+   ],
+   "excerpt": "Nine shops. They want margin and fewer phone calls, in that order. Price list follows Pricing. New shops get a Dealer handbook."
+  },
+  {
+   "id": "Customers/Demo bikes",
+   "title": "Demo bikes",
+   "folder": "Customers",
+   "path": "Customers/Demo bikes.md",
+   "tags": [
+    "sales"
+   ],
+   "excerpt": "Lent for a weekend, no form longer than five lines. Six out of ten come back to buy. Bookings feed Demand forecast."
+  },
+  {
+   "id": "Customers/Families",
+   "title": "Families",
+   "folder": "Customers",
+   "path": "Customers/Families.md",
+   "tags": [
+    "family"
+   ],
+   "excerpt": "Half of our riders. They replace the second car, not the first bike. Portrait built from Interviews with city parents."
+  },
+  {
+   "id": "Customers/Fleet customers",
+   "title": "Fleet customers",
+   "folder": "Customers",
+   "path": "Customers/Fleet customers.md",
+   "tags": [
+    "fleet"
+   ],
+   "excerpt": "Anyone with three bikes or more. They buy uptime, so they get Service partners first and pay by Fleet terms."
+  },
+  {
+   "id": "Customers/Fleet terms",
+   "title": "Fleet terms",
+   "folder": "Customers",
+   "path": "Customers/Fleet terms.md",
+   "tags": [
+    "fleet",
+    "legal"
+   ],
+   "excerpt": "Two-hour response, loan bike after 24 hours, one invoice a month. Shorter than a page on purpose. Refers to Warranty terms."
+  },
+  {
+   "id": "Customers/Green Lane Nursery",
+   "title": "Green Lane Nursery",
+   "folder": "Customers",
+   "path": "Customers/Green Lane Nursery.md",
+   "tags": [
+    "fleet",
+    "family"
+   ],
+   "excerpt": "Four Heron Long with benches. Belts are used forty times a day, which is how we learned about the buckle in Child bench."
+  },
+  {
+   "id": "Customers/Harbour Bakery",
+   "title": "Harbour Bakery",
+   "folder": "Customers",
+   "path": "Customers/Harbour Bakery.md",
+   "tags": [
+    "fleet"
+   ],
+   "excerpt": "Six bikes, two shops, bread at five in the morning. First partner for Battery swap. Their list of complaints became Lockable lid. They want the Wall dock outside, in the rain."
+  },
+  {
+   "id": "Customers/Insurance partner",
+   "title": "Insurance partner",
+   "folder": "Customers",
+   "path": "Customers/Insurance partner.md",
+   "tags": [
+    "sales",
+    "partner"
+   ],
+   "excerpt": "Covers theft and damage from day one. Commission is zero, and we say that."
+  },
+  {
+   "id": "Customers/Interviews with city parents",
+   "title": "Interviews with city parents",
+   "folder": "Customers",
+   "path": "Customers/Interviews with city parents.md",
+   "tags": [
+    "interview",
+    "family"
+   ],
+   "excerpt": "Twenty-two conversations in kitchens. Fear of width beats fear of weight. Led to Wren and to a narrower Heron."
+  },
+  {
+   "id": "Customers/Municipal gardeners",
+   "title": "Municipal gardeners",
+   "folder": "Customers",
+   "path": "Customers/Municipal gardeners.md",
+   "tags": [
+    "fleet",
+    "pilot"
+   ],
+   "excerpt": "Pilot with two bikes instead of a van. Success means fewer than three van trips a week. Tracked in Pilot scorecard."
+  },
+  {
+   "id": "Customers/Newsletter",
+   "title": "Newsletter",
+   "folder": "Customers",
+   "path": "Customers/Newsletter.md",
+   "tags": [
+    "marketing",
+    "writing"
+   ],
+   "excerpt": "Once a month, one story, no discount codes. The most read issue was about a broken frame: Lessons from F1."
+  },
+  {
+   "id": "Customers/Objections",
+   "title": "Objections",
+   "folder": "Customers",
+   "path": "Customers/Objections.md",
+   "tags": [
+    "sales"
+   ],
+   "excerpt": "Price, width, theft, rain. Each has an honest answer in one sentence. Theft leads to Insurance partner."
+  },
+  {
+   "id": "Customers/Pilot scorecard",
+   "title": "Pilot scorecard",
+   "folder": "Customers",
+   "path": "Customers/Pilot scorecard.md",
+   "tags": [
+    "pilot",
+    "data"
+   ],
+   "excerpt": "Trips replaced, hours lost, what the riders say on Fridays. Used for Municipal gardeners and later pilots."
+  },
+  {
+   "id": "Customers/Reviews we learned from",
+   "title": "Reviews we learned from",
+   "folder": "Customers",
+   "path": "Customers/Reviews we learned from.md",
+   "tags": [
+    "support",
+    "retro"
+   ],
+   "excerpt": "The three-star ones are the useful ones. Two of them started Kickstand and Rain canopy v2."
+  },
+  {
+   "id": "Customers/Showroom",
+   "title": "Showroom",
+   "folder": "Customers",
+   "path": "Customers/Showroom.md",
+   "tags": [
+    "sales"
+   ],
+   "excerpt": "One room, three bikes, coffee. Test ride goes past the bridge because the slope sells the motor. Stories in Objections."
+  },
+  {
+   "id": "Customers/Support macros",
+   "title": "Support macros",
+   "folder": "Customers",
+   "path": "Customers/Support macros.md",
+   "tags": [
+    "support",
+    "writing"
+   ],
+   "excerpt": "Short answers written by the people who fix the bikes. Tone comes from Voice and tone."
+  },
+  {
+   "id": "Customers/Tideway Couriers",
+   "title": "Tideway Couriers",
+   "folder": "Customers",
+   "path": "Customers/Tideway Couriers.md",
+   "tags": [
+    "fleet"
+   ],
+   "excerpt": "Eighteen bikes and strong opinions. Rode with them for a day: Courier ride-along notes. Contract follows Fleet terms."
+  },
+  {
+   "id": "Customers/Top support topics",
+   "title": "Top support topics",
+   "folder": "Customers",
+   "path": "Customers/Top support topics.md",
+   "tags": [
+    "support",
+    "data"
+   ],
+   "excerpt": "Canopy, brake noise, range in winter, keys. Four topics make two thirds of the calls. Reviewed in Weekly quality review."
+  },
+  {
+   "id": "Customers/Trades",
+   "title": "Trades",
+   "folder": "Customers",
+   "path": "Customers/Trades.md",
+   "tags": [
+    "persona"
+   ],
+   "excerpt": "Electricians, chimney sweeps, a piano tuner. Need a lid, a lock and no parking fines. See Lockable lid."
+  },
+  {
+   "id": "Customers/Unboxing sessions",
+   "title": "Unboxing sessions",
+   "folder": "Customers",
+   "path": "Customers/Unboxing sessions.md",
+   "tags": [
+    "interview"
+   ],
+   "excerpt": "Five people, five living rooms, one camera. The front wheel confused all of them, so Assembly guide now starts there."
+  },
+  {
+   "id": "Customers/What riders do in week one",
+   "title": "What riders do in week one",
+   "folder": "Customers",
+   "path": "Customers/What riders do in week one.md",
+   "tags": [
+    "interview",
+    "data"
+   ],
+   "excerpt": "They ride empty, then with shopping, then with a child. By day six nobody changes the assist level. Shaped Display."
+  },
+  {
+   "id": "Engineering/Battery pack",
+   "title": "Battery pack",
+   "folder": "Engineering",
+   "path": "Engineering/Battery pack.md",
+   "tags": [
+    "electronics",
+    "battery"
+   ],
+   "excerpt": "Rev B: 545 Wh, two service screws, replaceable cells. Rev C adds the dock contacts for Battery swap. Shipping rules in Shipping batteries."
+  },
+  {
+   "id": "Engineering/Battery range model",
+   "title": "Battery range model",
+   "folder": "Engineering",
+   "path": "Engineering/Battery range model.md",
+   "tags": [
+    "battery",
+    "data"
+   ],
+   "excerpt": "Predicts within 8 percent once load and slope are known. Cold is still wrong, see Range in winter."
+  },
+  {
+   "id": "Engineering/Bearing choice",
+   "title": "Bearing choice",
+   "folder": "Engineering",
+   "path": "Engineering/Bearing choice.md",
+   "tags": [
+    "frame"
+   ],
+   "excerpt": "Sealed cartridge bearings everywhere, same size in four places. One spare part instead of four: Spare parts catalogue."
+  },
+  {
+   "id": "Engineering/Belt drive alignment",
+   "title": "Belt drive alignment",
+   "folder": "Engineering",
+   "path": "Engineering/Belt drive alignment.md",
+   "tags": [
+    "drivetrain"
+   ],
+   "excerpt": "Half a millimetre matters. The frame gets a slotted dropout and a gauge. Background in Decision: belt over chain."
+  },
+  {
+   "id": "Engineering/Bill of materials",
+   "title": "Bill of materials",
+   "folder": "Engineering",
+   "path": "Engineering/Bill of materials.md",
+   "tags": [
+    "data",
+    "pricing"
+   ],
+   "excerpt": "212 lines for a Heron. The ten most expensive are 71 percent of the cost. Reviewed with Supplier scorecard."
+  },
+  {
+   "id": "Engineering/Box latch redesign",
+   "title": "Box latch redesign",
+   "folder": "Engineering",
+   "path": "Engineering/Box latch redesign.md",
+   "tags": [
+    "frame"
+   ],
+   "excerpt": "Old latch rattles after a winter. New one is a plain over-centre clamp. Blocks Modular box."
+  },
+  {
+   "id": "Engineering/Brake test protocol",
+   "title": "Brake test protocol",
+   "folder": "Engineering",
+   "path": "Engineering/Brake test protocol.md",
+   "tags": [
+    "safety",
+    "testing"
+   ],
+   "excerpt": "Dry, wet and wet downhill, three riders each. Pass is 5.5 m from 25 km/h. Required by Standard for cargo bikes."
+  },
+  {
+   "id": "Engineering/Brakes",
+   "title": "Brakes",
+   "folder": "Engineering",
+   "path": "Engineering/Brakes.md",
+   "tags": [
+    "safety"
+   ],
+   "excerpt": "Hydraulic, 180 mm discs, levers that lock for parking. Stopping distance with 180 kg is in Brake test protocol."
+  },
+  {
+   "id": "Engineering/CAD conventions",
+   "title": "CAD conventions",
+   "folder": "Engineering",
+   "path": "Engineering/CAD conventions.md",
+   "tags": [
+    "tools"
+   ],
+   "excerpt": "One file per part, drawing next to model, revision in the name. New people read this on day two of Onboarding."
+  },
+  {
+   "id": "Engineering/Charger",
+   "title": "Charger",
+   "folder": "Engineering",
+   "path": "Engineering/Charger.md",
+   "tags": [
+    "electronics",
+    "battery"
+   ],
+   "excerpt": "One charger for every bike since 2024. Silent, because it lives in hallways. Mentioned often in Interviews with city parents."
+  },
+  {
+   "id": "Engineering/Crack inspection",
+   "title": "Crack inspection",
+   "folder": "Engineering",
+   "path": "Engineering/Crack inspection.md",
+   "tags": [
+    "frame",
+    "quality"
+   ],
+   "excerpt": "Dye test on every tenth frame, every frame after a jig change. Results go to Incoming inspection so suppliers see them."
+  },
+  {
+   "id": "Engineering/Display firmware",
+   "title": "Display firmware",
+   "folder": "Engineering",
+   "path": "Engineering/Display firmware.md",
+   "tags": [
+    "electronics",
+    "firmware"
+   ],
+   "excerpt": "Boots in 0.8 s, no network stack. Updates happen at service with Service tool. Release steps in Firmware release."
+  },
+  {
+   "id": "Engineering/Drop and shake test",
+   "title": "Drop and shake test",
+   "folder": "Engineering",
+   "path": "Engineering/Drop and shake test.md",
+   "tags": [
+    "testing"
+   ],
+   "excerpt": "Loaded bike, 5 cm drop, 2,000 times. Crude, quick, and finds most of what the Fatigue test rig finds later."
+  },
+  {
+   "id": "Engineering/Fatigue test rig",
+   "title": "Fatigue test rig",
+   "folder": "Engineering",
+   "path": "Engineering/Fatigue test rig.md",
+   "tags": [
+    "testing"
+   ],
+   "excerpt": "100,000 cycles in four days with a 180 kg dummy load. Built from a scrapped press, documented in Rig maintenance."
+  },
+  {
+   "id": "Engineering/Firmware release",
+   "title": "Firmware release",
+   "folder": "Engineering",
+   "path": "Engineering/Firmware release.md",
+   "tags": [
+    "firmware",
+    "checklist"
+   ],
+   "excerpt": "Freeze, two weeks on staff bikes, then service centres. Rollback is always on the tool. Last incident: Post-mortem: wrong assist level."
+  },
+  {
+   "id": "Engineering/Fork flex above 60 kg",
+   "title": "Fork flex above 60 kg",
+   "folder": "Engineering",
+   "path": "Engineering/Fork flex above 60 kg.md",
+   "tags": [
+    "frame",
+    "testing"
+   ],
+   "excerpt": "Steering goes vague when the box is heavy and the rider is light. A tapered steerer solved it. Reported first in Courier ride-along notes."
+  },
+  {
+   "id": "Engineering/Frame platform F2",
+   "title": "Frame platform F2",
+   "folder": "Engineering",
+   "path": "Engineering/Frame platform F2.md",
+   "tags": [
+    "frame"
+   ],
+   "excerpt": "Shared front triangle for Heron and Heron Long. Steel, 7.4 kg, laser-cut lugs. Validated in Fatigue test rig. Replaces the platform described in Lessons from F1."
+  },
+  {
+   "id": "Engineering/Lessons from F1",
+   "title": "Lessons from F1",
+   "folder": "Engineering",
+   "path": "Engineering/Lessons from F1.md",
+   "tags": [
+    "frame",
+    "retro"
+   ],
+   "excerpt": "Three cracks at the same weld, all below 4,000 km. The fix was geometry and not thicker tube. Method in Crack inspection."
+  },
+  {
+   "id": "Engineering/Motor tuning",
+   "title": "Motor tuning",
+   "folder": "Engineering",
+   "path": "Engineering/Motor tuning.md",
+   "tags": [
+    "electronics",
+    "drivetrain"
+   ],
+   "excerpt": "Torque comes in over 400 ms so the box does not nod. Separate map for Wren. Logged with Ride data logger."
+  },
+  {
+   "id": "Engineering/Post-mortem - wrong assist level",
+   "title": "Post-mortem - wrong assist level",
+   "folder": "Engineering",
+   "path": "Engineering/Post-mortem - wrong assist level.md",
+   "tags": [
+    "firmware",
+    "retro"
+   ],
+   "excerpt": "Bikes woke up in level 4 after an update. Nobody was hurt. Cause was a default we had not tested; now part of Firmware release."
+  },
+  {
+   "id": "Engineering/Range in winter",
+   "title": "Range in winter",
+   "folder": "Engineering",
+   "path": "Engineering/Range in winter.md",
+   "tags": [
+    "battery",
+    "testing"
+   ],
+   "excerpt": "At minus 5 the pack loses a fifth of its range. We now say so on the product page. Data from Ride data logger. Follow-up planned as Winter tyre test."
+  },
+  {
+   "id": "Engineering/Ride data logger",
+   "title": "Ride data logger",
+   "folder": "Engineering",
+   "path": "Engineering/Ride data logger.md",
+   "tags": [
+    "electronics",
+    "testing"
+   ],
+   "excerpt": "Small board on test bikes only, never on customer bikes. Records torque, speed and slope. Policy in Data we do not collect."
+  },
+  {
+   "id": "Engineering/Rig maintenance",
+   "title": "Rig maintenance",
+   "folder": "Engineering",
+   "path": "Engineering/Rig maintenance.md",
+   "tags": [
+    "testing",
+    "checklist"
+   ],
+   "excerpt": "Grease weekly, check load cell monthly. If the numbers drift, stop and recalibrate before trusting anything."
+  },
+  {
+   "id": "Engineering/Service tool",
+   "title": "Service tool",
+   "folder": "Engineering",
+   "path": "Engineering/Service tool.md",
+   "tags": [
+    "electronics",
+    "tools"
+   ],
+   "excerpt": "A cable and a page that runs offline. Reads errors, updates firmware, prints a report for Service partners."
+  },
+  {
+   "id": "Engineering/Steering geometry",
+   "title": "Steering geometry",
+   "folder": "Engineering",
+   "path": "Engineering/Steering geometry.md",
+   "tags": [
+    "frame"
+   ],
+   "excerpt": "Trail of 62 mm feels calm when loaded and slightly lazy when empty. Riders prefer calm, see What riders do in week one."
+  },
+  {
+   "id": "Engineering/Test bike fleet",
+   "title": "Test bike fleet",
+   "folder": "Engineering",
+   "path": "Engineering/Test bike fleet.md",
+   "tags": [
+    "testing"
+   ],
+   "excerpt": "Nine bikes ridden by staff to work and back. The cheapest long-term test we have. Faults go to Weekly quality review."
+  },
+  {
+   "id": "Engineering/Tilting linkage",
+   "title": "Tilting linkage",
+   "folder": "Engineering",
+   "path": "Engineering/Tilting linkage.md",
+   "tags": [
+    "frame",
+    "concept"
+   ],
+   "excerpt": "Two prototypes. The first was heavy, the second noisy. Bearing load is the limit, see Bearing choice. Used only by Bittern."
+  },
+  {
+   "id": "Engineering/Wiring harness",
+   "title": "Wiring harness",
+   "folder": "Engineering",
+   "path": "Engineering/Wiring harness.md",
+   "tags": [
+    "electronics"
+   ],
+   "excerpt": "One harness, six connectors, all keyed. Halved assembly mistakes, see Assembly line."
+  },
+  {
+   "id": "Index",
+   "title": "Index",
+   "path": "Index.md",
+   "excerpt": "Fennmoor builds electric cargo bikes in a small workshop by a river. This is where every note starts. What we make: Heron, Heron Long, Wren, Bittern Where we are going: Roadmap 2027, Product principles How it gets built: Assembly line, Frame platform F2, Battery pack Who it is for: Families, Trades, Fleet customers…"
+  },
+  {
+   "id": "Operations/Assembly line",
+   "title": "Assembly line",
+   "folder": "Operations",
+   "path": "Operations/Assembly line.md",
+   "tags": [
+    "production"
+   ],
+   "excerpt": "Seven stations, one bike every 38 minutes. The slowest station is wiring, helped by Wiring harness. Layout in Workshop floor plan."
+  },
+  {
+   "id": "Operations/Delivery",
+   "title": "Delivery",
+   "folder": "Operations",
+   "path": "Operations/Delivery.md",
+   "tags": [
+    "logistics"
+   ],
+   "excerpt": "Two people, a van, and twenty minutes to explain the bike. Costs more than a courier and prevents most calls: Top support topics."
+  },
+  {
+   "id": "Operations/Demand forecast",
+   "title": "Demand forecast",
+   "folder": "Operations",
+   "path": "Operations/Demand forecast.md",
+   "tags": [
+    "data"
+   ],
+   "excerpt": "Orders, demo rides and the weather. Wrong by 12 percent last year, which is acceptable. Input for Planning rhythm."
+  },
+  {
+   "id": "Operations/Final check",
+   "title": "Final check",
+   "folder": "Operations",
+   "path": "Operations/Final check.md",
+   "tags": [
+    "quality",
+    "checklist"
+   ],
+   "excerpt": "Twenty-two points and a ride around the block with 60 kg. The last signature before Delivery."
+  },
+  {
+   "id": "Operations/Homologation",
+   "title": "Homologation",
+   "folder": "Operations",
+   "path": "Operations/Homologation.md",
+   "tags": [
+    "safety",
+    "legal"
+   ],
+   "excerpt": "Papers per country. The list of tests is shared with Standard for cargo bikes. Next country: Homologation Norway."
+  },
+  {
+   "id": "Operations/Incoming inspection",
+   "title": "Incoming inspection",
+   "folder": "Operations",
+   "path": "Operations/Incoming inspection.md",
+   "tags": [
+    "quality"
+   ],
+   "excerpt": "Every batch gets ten samples. Rejects are photographed and sent the same day. Feeds Supplier scorecard."
+  },
+  {
+   "id": "Operations/Lead times",
+   "title": "Lead times",
+   "folder": "Operations",
+   "path": "Operations/Lead times.md",
+   "tags": [
+    "supplier",
+    "data"
+   ],
+   "excerpt": "Motors 16 weeks, forks 11, tubes 3. The motor decides the plan, so Demand forecast looks five months ahead."
+  },
+  {
+   "id": "Operations/Lean week",
+   "title": "Lean week",
+   "folder": "Operations",
+   "path": "Operations/Lean week.md",
+   "tags": [
+    "production",
+    "retro"
+   ],
+   "excerpt": "We filmed the line for five days and removed 1.2 km of walking per bike. Most ideas came from Assembly line staff."
+  },
+  {
+   "id": "Operations/Motor supplier",
+   "title": "Motor supplier",
+   "folder": "Operations",
+   "path": "Operations/Motor supplier.md",
+   "tags": [
+    "supplier",
+    "electronics"
+   ],
+   "excerpt": "Good product, slow answers. Escalation goes through their field engineer. Contract notes in Purchasing."
+  },
+  {
+   "id": "Operations/Paint line",
+   "title": "Paint line",
+   "folder": "Operations",
+   "path": "Operations/Paint line.md",
+   "tags": [
+    "production"
+   ],
+   "excerpt": "Powder coat, two colours a week. Colour changes are the bottleneck, which is why Colour range is short."
+  },
+  {
+   "id": "Operations/Purchasing",
+   "title": "Purchasing",
+   "folder": "Operations",
+   "path": "Operations/Purchasing.md",
+   "tags": [
+    "supplier"
+   ],
+   "excerpt": "Fixed prices for a year, volumes updated monthly. Long lead parts are listed in Lead times."
+  },
+  {
+   "id": "Operations/Recall drill",
+   "title": "Recall drill",
+   "folder": "Operations",
+   "path": "Operations/Recall drill.md",
+   "tags": [
+    "safety",
+    "checklist"
+   ],
+   "excerpt": "Once a year we pretend a batch is bad and time how long it takes to reach every owner. Last result: 31 hours. Uses Customer register."
+  },
+  {
+   "id": "Operations/Returns",
+   "title": "Returns",
+   "folder": "Operations",
+   "path": "Operations/Returns.md",
+   "tags": [
+    "service"
+   ],
+   "excerpt": "Eleven bikes last year, seven because of size. That is why Fit study exists."
+  },
+  {
+   "id": "Operations/Service interval data",
+   "title": "Service interval data",
+   "folder": "Operations",
+   "path": "Operations/Service interval data.md",
+   "tags": [
+    "service",
+    "data"
+   ],
+   "excerpt": "Belt bikes come back every 14 months, chain bikes every 6. The strongest argument in Decision: belt over chain."
+  },
+  {
+   "id": "Operations/Service partners",
+   "title": "Service partners",
+   "folder": "Operations",
+   "path": "Operations/Service partners.md",
+   "tags": [
+    "service"
+   ],
+   "excerpt": "Fourteen workshops trained by us, one day each. They get Service tool and a phone number that is answered. They share the Dealer handbook."
+  },
+  {
+   "id": "Operations/Shipping batteries",
+   "title": "Shipping batteries",
+   "folder": "Operations",
+   "path": "Operations/Shipping batteries.md",
+   "tags": [
+    "logistics",
+    "battery"
+   ],
+   "excerpt": "Declared as dangerous goods. Separate box, separate label, trained packer. Rules reviewed each January with Homologation."
+  },
+  {
+   "id": "Operations/Single-source parts",
+   "title": "Single-source parts",
+   "folder": "Operations",
+   "path": "Operations/Single-source parts.md",
+   "tags": [
+    "supplier",
+    "risk"
+   ],
+   "excerpt": "Belt, motor and display come from one place each. A second belt supplier is being tested; see Belt drive alignment. Plan B goes in Second motor supplier."
+  },
+  {
+   "id": "Operations/Spare parts catalogue",
+   "title": "Spare parts catalogue",
+   "folder": "Operations",
+   "path": "Operations/Spare parts catalogue.md",
+   "tags": [
+    "service"
+   ],
+   "excerpt": "Every part, with a drawing and a price, for ten years after the last bike. A promise from Product principles."
+  },
+  {
+   "id": "Operations/Stock levels",
+   "title": "Stock levels",
+   "folder": "Operations",
+   "path": "Operations/Stock levels.md",
+   "tags": [
+    "data",
+    "production"
+   ],
+   "excerpt": "Four weeks of fast parts, eight of slow ones. Counted by hand every quarter, compared with Spare parts catalogue."
+  },
+  {
+   "id": "Operations/Supplier scorecard",
+   "title": "Supplier scorecard",
+   "folder": "Operations",
+   "path": "Operations/Supplier scorecard.md",
+   "tags": [
+    "supplier"
+   ],
+   "excerpt": "Quality, lead time, how they behave when something goes wrong. Reviewed twice a year with Purchasing."
+  },
+  {
+   "id": "Operations/Tube supplier",
+   "title": "Tube supplier",
+   "folder": "Operations",
+   "path": "Operations/Tube supplier.md",
+   "tags": [
+    "supplier",
+    "frame"
+   ],
+   "excerpt": "Family company an hour away. Delivers on Tuesdays, takes scrap back. Certificates are filed with Incoming inspection."
+  },
+  {
+   "id": "Operations/Weekly quality review",
+   "title": "Weekly quality review",
+   "folder": "Operations",
+   "path": "Operations/Weekly quality review.md",
+   "tags": [
+    "quality",
+    "meeting"
+   ],
+   "excerpt": "Thirty minutes, one table: what broke, how often, who owns it. Sources are Test bike fleet and Top support topics."
+  },
+  {
+   "id": "Operations/Welding jigs",
+   "title": "Welding jigs",
+   "folder": "Operations",
+   "path": "Operations/Welding jigs.md",
+   "tags": [
+    "production",
+    "frame"
+   ],
+   "excerpt": "Two jigs, one frame each. A third pays back above 60 bikes a month. Tied to Decision: one frame size."
+  },
+  {
+   "id": "Operations/Workshop floor plan",
+   "title": "Workshop floor plan",
+   "folder": "Operations",
+   "path": "Operations/Workshop floor plan.md",
+   "tags": [
+    "production"
+   ],
+   "excerpt": "Parts enter from the yard, bikes leave to the street. Nothing crosses. Changed after Lean week."
+  },
+  {
+   "id": "Operations/Workshop safety",
+   "title": "Workshop safety",
+   "folder": "Operations",
+   "path": "Operations/Workshop safety.md",
+   "tags": [
+    "safety"
+   ],
+   "excerpt": "Gloves off near the drill, glasses always. Near misses are written on the board and read in Monday stand-up."
+  },
+  {
+   "id": "Product/Accessory roadmap",
+   "title": "Accessory roadmap",
+   "folder": "Product",
+   "path": "Product/Accessory roadmap.md",
+   "tags": [
+    "roadmap"
+   ],
+   "excerpt": "Order for the year: Rain canopy v2, Lockable lid, then Modular box. Anything new has to pass How we say no."
+  },
+  {
+   "id": "Product/Assembly guide",
+   "title": "Assembly guide",
+   "folder": "Product",
+   "path": "Product/Assembly guide.md",
+   "tags": [
+    "writing"
+   ],
+   "excerpt": "Twelve steps, one tool per step, drawings only. Tested on people who had never built a bike: Unboxing sessions."
+  },
+  {
+   "id": "Product/Battery swap",
+   "title": "Battery swap",
+   "folder": "Product",
+   "path": "Product/Battery swap.md",
+   "tags": [
+    "electronics",
+    "roadmap"
+   ],
+   "excerpt": "Two batteries and a wall dock so a fleet bike never waits. Depends on Battery pack rev C. First trial with Harbour Bakery. Drawing in Wall dock."
+  },
+  {
+   "id": "Product/Bittern",
+   "title": "Bittern",
+   "folder": "Product",
+   "path": "Product/Bittern.md",
+   "tags": [
+    "bike",
+    "concept"
+   ],
+   "excerpt": "Three-wheel tilting concept. Loved by everyone who rides it, still too expensive to build. The open question is Tilting linkage; cost is tracked in Bill of materials."
+  },
+  {
+   "id": "Product/Child bench",
+   "title": "Child bench",
+   "folder": "Product",
+   "path": "Product/Child bench.md",
+   "tags": [
+    "accessory",
+    "safety"
+   ],
+   "excerpt": "Seats two up to age seven, with three-point belts. Certified with the box, never alone: see Standard for cargo bikes."
+  },
+  {
+   "id": "Product/Colour range",
+   "title": "Colour range",
+   "folder": "Product",
+   "path": "Product/Colour range.md",
+   "tags": [
+    "design"
+   ],
+   "excerpt": "Moss, chalk and rust. One new colour a year, never a seasonal one: Paint line needs four hours to change over."
+  },
+  {
+   "id": "Product/Decision - belt over chain",
+   "title": "Decision - belt over chain",
+   "folder": "Product",
+   "path": "Product/Decision - belt over chain.md",
+   "tags": [
+    "decision",
+    "drivetrain"
+   ],
+   "excerpt": "A belt costs more but halves the service visits. Numbers in Service interval data, supplier risk in Single-source parts."
+  },
+  {
+   "id": "Product/Decision - no app at launch",
+   "title": "Decision - no app at launch",
+   "folder": "Product",
+   "path": "Product/Decision - no app at launch.md",
+   "tags": [
+    "decision"
+   ],
+   "excerpt": "The display does everything a rider needs. An app would add accounts, support and a privacy policy. Based on Product principles and What riders do in week one."
+  },
+  {
+   "id": "Product/Decision - one frame size",
+   "title": "Decision - one frame size",
+   "folder": "Product",
+   "path": "Product/Decision - one frame size.md",
+   "tags": [
+    "decision"
+   ],
+   "excerpt": "One frame fits 155 to 195 cm with a longer seat post and adjustable stem. Saves two welding jigs, see Welding jigs. Revisit after Fit study."
+  },
+  {
+   "id": "Product/Display",
+   "title": "Display",
+   "folder": "Product",
+   "path": "Product/Display.md",
+   "tags": [
+    "electronics",
+    "design"
+   ],
+   "excerpt": "Speed, battery, assist level. Readable in rain, usable with gloves. Firmware lives in Display firmware."
+  },
+  {
+   "id": "Product/Heron Long",
+   "title": "Heron Long",
+   "folder": "Product",
+   "path": "Product/Heron Long.md",
+   "tags": [
+    "bike"
+   ],
+   "excerpt": "Stretched Heron with a 100 cm box for trades and nurseries. Shares Frame platform F2 but needs the stiffer fork from Fork flex above 60 kg. Most orders come from Fleet customers."
+  },
+  {
+   "id": "Product/Heron",
+   "title": "Heron",
+   "folder": "Product",
+   "path": "Product/Heron.md",
+   "tags": [
+    "bike",
+    "flagship"
+   ],
+   "excerpt": "Two-wheeled front loader and the bike most people know us for. 80 kg in the box, short enough for a normal lift. Built on Frame platform F2, sold with Rain canopy and Child bench. Next: a lighter version, sketched in Heron Light."
+  },
+  {
+   "id": "Product/How we say no",
+   "title": "How we say no",
+   "folder": "Product",
+   "path": "Product/How we say no.md",
+   "tags": [
+    "principle"
+   ],
+   "excerpt": "Write the request down, name the customer, say what we would drop for it. Works better than a backlog. Feeds Roadmap 2027."
+  },
+  {
+   "id": "Product/Kickstand",
+   "title": "Kickstand",
+   "folder": "Product",
+   "path": "Product/Kickstand.md",
+   "tags": [
+    "design"
+   ],
+   "excerpt": "The part people touch most and mention least. Must hold 100 kg on a slope. Failed twice in Drop and shake test before the current version."
+  },
+  {
+   "id": "Product/Launch checklist",
+   "title": "Launch checklist",
+   "folder": "Product",
+   "path": "Product/Launch checklist.md",
+   "tags": [
+    "checklist"
+   ],
+   "excerpt": "From sample to shop: photos, price, spare parts, Assembly guide, Support macros, then Newsletter. Nothing ships until every line is ticked."
+  },
+  {
+   "id": "Product/Lights",
+   "title": "Lights",
+   "folder": "Product",
+   "path": "Product/Lights.md",
+   "tags": [
+    "electronics",
+    "safety"
+   ],
+   "excerpt": "Always on, wired to the main battery. The rear light doubles as brake light. Rules differ by country, see Homologation. Side reflectors: Night visibility study."
+  },
+  {
+   "id": "Product/Lockable lid",
+   "title": "Lockable lid",
+   "folder": "Product",
+   "path": "Product/Lockable lid.md",
+   "tags": [
+    "accessory"
+   ],
+   "excerpt": "Asked for by couriers and by half of the trades we talked to. Same gas struts as the canopy. Compare Courier ride-along notes."
+  },
+  {
+   "id": "Product/Modular box",
+   "title": "Modular box",
+   "folder": "Product",
+   "path": "Product/Modular box.md",
+   "tags": [
+    "accessory",
+    "concept"
+   ],
+   "excerpt": "One floor plate, four sets of walls. Would replace three separate products and simplify Spare parts catalogue. Needs Box latch redesign first."
+  },
+  {
+   "id": "Product/Pricing",
+   "title": "Pricing",
+   "folder": "Product",
+   "path": "Product/Pricing.md",
+   "tags": [
+    "pricing"
+   ],
+   "excerpt": "List price covers the bike, first service and delivery. We do not discount; we lend a Demo bikes instead. Margins come from Bill of materials. Still to write: Warranty terms."
+  },
+  {
+   "id": "Product/Product naming",
+   "title": "Product naming",
+   "folder": "Product",
+   "path": "Product/Product naming.md",
+   "tags": [
+    "design"
+   ],
+   "excerpt": "Marsh birds, short, easy to say on the phone. Next candidates are kept in Names we rejected."
+  },
+  {
+   "id": "Product/Product principles",
+   "title": "Product principles",
+   "folder": "Product",
+   "path": "Product/Product principles.md",
+   "tags": [
+    "principle"
+   ],
+   "excerpt": "Carry the load, not the attention. Repairable with six tools. No feature that needs an account. Quoted in nearly every decision, including Decision: no app at launch."
+  },
+  {
+   "id": "Product/Rain canopy",
+   "title": "Rain canopy",
+   "folder": "Product",
+   "path": "Product/Rain canopy.md",
+   "tags": [
+    "accessory"
+   ],
+   "excerpt": "Fits Heron and Heron Long. Version 2 fixes the pooling that caused most of the tickets in Top support topics. Fabric choice is in Canopy fabric test."
+  },
+  {
+   "id": "Product/Roadmap 2027",
+   "title": "Roadmap 2027",
+   "folder": "Product",
+   "path": "Product/Roadmap 2027.md",
+   "tags": [
+    "roadmap"
+   ],
+   "excerpt": "Three bets: Wren in volume, Battery swap for fleets, and a cheaper Heron. Reviewed every six weeks in Planning rhythm. A cheaper bike is described in Heron Light once it exists."
+  },
+  {
+   "id": "Product/Wren",
+   "title": "Wren",
+   "folder": "Product",
+   "path": "Product/Wren.md",
+   "tags": [
+    "bike"
+   ],
+   "excerpt": "Compact longtail for people who carry one child and groceries. Came straight out of Interviews with city parents. Lighter motor map, see Motor tuning."
+  },
+  {
+   "id": "Research/Battery recycling",
+   "title": "Battery recycling",
+   "folder": "Research",
+   "path": "Research/Battery recycling.md",
+   "tags": [
+    "battery",
+    "materials"
+   ],
+   "excerpt": "Two partners compared. One takes packs with cells still in, which keeps Shipping batteries simple."
+  },
+  {
+   "id": "Research/Belt materials",
+   "title": "Belt materials",
+   "folder": "Research",
+   "path": "Research/Belt materials.md",
+   "tags": [
+    "materials",
+    "drivetrain"
+   ],
+   "excerpt": "Carbon cord does not stretch and hates being bent. Explains the handling rules in Belt drive alignment."
+  },
+  {
+   "id": "Research/Canopy fabric test",
+   "title": "Canopy fabric test",
+   "folder": "Research",
+   "path": "Research/Canopy fabric test.md",
+   "tags": [
+    "testing",
+    "materials"
+   ],
+   "excerpt": "Four fabrics, one winter on a roof. The cheapest one lost its coating by February. Winner goes into Rain canopy."
+  },
+  {
+   "id": "Research/Cargo bikes in snow",
+   "title": "Cargo bikes in snow",
+   "folder": "Research",
+   "path": "Research/Cargo bikes in snow.md",
+   "tags": [
+    "testing"
+   ],
+   "excerpt": "Two weeks in the north. Tyres were fine, fingers were not. Extends Range in winter."
+  },
+  {
+   "id": "Research/Cell chemistry",
+   "title": "Cell chemistry",
+   "folder": "Research",
+   "path": "Research/Cell chemistry.md",
+   "tags": [
+    "battery",
+    "reading"
+   ],
+   "excerpt": "Heavier cells that last twice as long suit a cargo bike. Candidate for Battery pack rev D."
+  },
+  {
+   "id": "Research/City parking",
+   "title": "City parking",
+   "folder": "Research",
+   "path": "Research/City parking.md",
+   "tags": [
+    "market"
+   ],
+   "excerpt": "Three cities now paint bays for cargo bikes. Width rules match Heron, not every competitor."
+  },
+  {
+   "id": "Research/Competitor teardown",
+   "title": "Competitor teardown",
+   "folder": "Research",
+   "path": "Research/Competitor teardown.md",
+   "tags": [
+    "market",
+    "frame"
+   ],
+   "excerpt": "We bought one, rode it, took it apart. Great latch, poor welds. Shared with Crack inspection."
+  },
+  {
+   "id": "Research/Fit study",
+   "title": "Fit study",
+   "folder": "Research",
+   "path": "Research/Fit study.md",
+   "tags": [
+    "testing",
+    "data"
+   ],
+   "excerpt": "Thirty people, one adjustable frame. Below 155 cm the stem is the problem and not the saddle. Input for Decision: one frame size."
+  },
+  {
+   "id": "Research/Flax panels",
+   "title": "Flax panels",
+   "folder": "Research",
+   "path": "Research/Flax panels.md",
+   "tags": [
+    "materials",
+    "concept"
+   ],
+   "excerpt": "Light and quiet, but they swell. Interesting for Modular box once the edges can be sealed."
+  },
+  {
+   "id": "Research/Load and posture",
+   "title": "Load and posture",
+   "folder": "Research",
+   "path": "Research/Load and posture.md",
+   "tags": [
+    "testing"
+   ],
+   "excerpt": "Loading from the side bends the back less than from the front. Changed the height of the box on Heron Long."
+  },
+  {
+   "id": "Research/Market map",
+   "title": "Market map",
+   "folder": "Research",
+   "path": "Research/Market map.md",
+   "tags": [
+    "market"
+   ],
+   "excerpt": "Who sells what, at which price, with which service. Updated twice a year. We sit between cheap imports and Dealers with premium brands."
+  },
+  {
+   "id": "Research/Noise",
+   "title": "Noise",
+   "folder": "Research",
+   "path": "Research/Noise.md",
+   "tags": [
+    "testing"
+   ],
+   "excerpt": "People forgive weight before they forgive a rattle. We record every prototype. The worst offender led to Box latch redesign."
+  },
+  {
+   "id": "Research/Reading notes - repair",
+   "title": "Reading notes - repair",
+   "folder": "Research",
+   "path": "Research/Reading notes - repair.md",
+   "tags": [
+    "reading",
+    "principle"
+   ],
+   "excerpt": "If it cannot be opened it is not owned. The origin of the six-tool rule in Product principles."
+  },
+  {
+   "id": "Research/Reading notes - small factories",
+   "title": "Reading notes - small factories",
+   "folder": "Research",
+   "path": "Research/Reading notes - small factories.md",
+   "tags": [
+    "reading",
+    "production"
+   ],
+   "excerpt": "Keep the line short and the talk shorter. Inspired Lean week."
+  },
+  {
+   "id": "Research/Recycled steel",
+   "title": "Recycled steel",
+   "folder": "Research",
+   "path": "Research/Recycled steel.md",
+   "tags": [
+    "materials",
+    "frame"
+   ],
+   "excerpt": "Same strength, 9 percent dearer, fewer colours of rust. A trial batch is with Tube supplier."
+  },
+  {
+   "id": "Research/Second life",
+   "title": "Second life",
+   "folder": "Research",
+   "path": "Research/Second life.md",
+   "tags": [
+    "concept",
+    "service"
+   ],
+   "excerpt": "Buy back, refresh, resell with a warranty. Parts come from Spare parts catalogue. Needs a small workshop corner. Depends on Warranty terms for used bikes."
+  },
+  {
+   "id": "Research/Solar box lid",
+   "title": "Solar box lid",
+   "folder": "Research",
+   "path": "Research/Solar box lid.md",
+   "tags": [
+    "concept",
+    "battery"
+   ],
+   "excerpt": "Nice idea, 4 km a day in June, nothing in December. Parked with thanks. Compare Battery range model."
+  },
+  {
+   "id": "Research/Stability of long bikes",
+   "title": "Stability of long bikes",
+   "folder": "Research",
+   "path": "Research/Stability of long bikes.md",
+   "tags": [
+    "frame",
+    "reading"
+   ],
+   "excerpt": "Paper on why long bikes feel slow to turn. Confirms what we measured in Steering geometry."
+  },
+  {
+   "id": "Research/Standard for cargo bikes",
+   "title": "Standard for cargo bikes",
+   "folder": "Research",
+   "path": "Research/Standard for cargo bikes.md",
+   "tags": [
+    "safety",
+    "legal"
+   ],
+   "excerpt": "Summary of what the standard asks for: loads, braking, stability, labels. Our tests map to it in Brake test protocol."
+  },
+  {
+   "id": "Research/Subsidies",
+   "title": "Subsidies",
+   "folder": "Research",
+   "path": "Research/Subsidies.md",
+   "tags": [
+    "market",
+    "legal"
+   ],
+   "excerpt": "Changes every year and moves demand by a third. Dates are kept in Demand forecast."
+  },
+  {
+   "id": "Research/Traffic counts",
+   "title": "Traffic counts",
+   "folder": "Research",
+   "path": "Research/Traffic counts.md",
+   "tags": [
+    "data",
+    "market"
+   ],
+   "excerpt": "Volunteers count cargo bikes at the bridge four times a year. Up 41 percent in two years. Used in Market map."
+  },
+  {
+   "id": "Research/Tyres and rolling resistance",
+   "title": "Tyres and rolling resistance",
+   "folder": "Research",
+   "path": "Research/Tyres and rolling resistance.md",
+   "tags": [
+    "testing"
+   ],
+   "excerpt": "Wider and softer won at our speeds. Pressure matters more than brand. Used in Battery range model. See also Winter tyre test."
+  },
+  {
+   "id": "Research/Why people sell their cargo bike",
+   "title": "Why people sell their cargo bike",
+   "folder": "Research",
+   "path": "Research/Why people sell their cargo bike.md",
+   "tags": [
+    "interview",
+    "market"
+   ],
+   "excerpt": "Children grow, people move. Only one in ten complained about the bike. Suggests a buy-back, see Second life."
+  },
+  {
+   "id": "Team/Budget",
+   "title": "Budget",
+   "folder": "Team",
+   "path": "Team/Budget.md",
+   "tags": [
+    "data"
+   ],
+   "excerpt": "Tooling, people, stock, in that order. Stock is the one that hurts, see Stock levels. Detail in Cash plan for winter."
+  },
+  {
+   "id": "Team/Data we do not collect",
+   "title": "Data we do not collect",
+   "folder": "Team",
+   "path": "Team/Data we do not collect.md",
+   "tags": [
+    "principle",
+    "legal"
+   ],
+   "excerpt": "No location, no ride history, no analytics on customers. It keeps Display simple and our promises short."
+  },
+  {
+   "id": "Team/Decision log",
+   "title": "Decision log",
+   "folder": "Team",
+   "path": "Team/Decision log.md",
+   "tags": [
+    "decision"
+   ],
+   "excerpt": "Links to every decision note, newest first: Decision: no app at launch, Decision: one frame size, Decision: belt over chain."
+  },
+  {
+   "id": "Team/Hiring",
+   "title": "Hiring",
+   "folder": "Team",
+   "path": "Team/Hiring.md",
+   "tags": [
+    "people"
+   ],
+   "excerpt": "We look for people who finish things. Every candidate spends a paid day in the team. Next role is in Open roles. Questions we ask: Interview questions."
+  },
+  {
+   "id": "Team/How we work",
+   "title": "How we work",
+   "folder": "Team",
+   "path": "Team/How we work.md",
+   "tags": [
+    "people",
+    "principle"
+   ],
+   "excerpt": "Small teams, written decisions, quiet afternoons. Everything important ends up as a note linked from Index."
+  },
+  {
+   "id": "Team/Library",
+   "title": "Library",
+   "folder": "Team",
+   "path": "Team/Library.md",
+   "tags": [
+    "reading"
+   ],
+   "excerpt": "Books we lend each other. The most borrowed is about repair, the least about management. Notes in Reading notes: repair."
+  },
+  {
+   "id": "Team/Meeting notes - spring review",
+   "title": "Meeting notes - spring review",
+   "folder": "Team",
+   "path": "Team/Meeting notes - spring review.md",
+   "tags": [
+    "meeting"
+   ],
+   "excerpt": "Wren is on time, Bittern is not. Agreed to pause Bittern for one cycle and move two people to Battery swap. Action: write Heron Light and Warranty terms."
+  },
+  {
+   "id": "Team/Monday stand-up",
+   "title": "Monday stand-up",
+   "folder": "Team",
+   "path": "Team/Monday stand-up.md",
+   "tags": [
+    "meeting"
+   ],
+   "excerpt": "Fifteen minutes in the workshop, standing next to the Assembly line. Blockers only."
+  },
+  {
+   "id": "Team/Names we rejected",
+   "title": "Names we rejected",
+   "folder": "Team",
+   "path": "Team/Names we rejected.md",
+   "tags": [
+    "design"
+   ],
+   "excerpt": "Pelican was taken, Crane was confusing in a workshop, Goose was a joke that lasted a month. See Product naming."
+  },
+  {
+   "id": "Team/Onboarding",
+   "title": "Onboarding",
+   "folder": "Team",
+   "path": "Team/Onboarding.md",
+   "tags": [
+    "people",
+    "checklist"
+   ],
+   "excerpt": "Day one: build a bike. Day two: read CAD conventions or Support macros. Week two: ride with a customer."
+  },
+  {
+   "id": "Team/Open roles",
+   "title": "Open roles",
+   "folder": "Team",
+   "path": "Team/Open roles.md",
+   "tags": [
+    "people"
+   ],
+   "excerpt": "A second firmware engineer and a service coordinator. Context: Display firmware and Service partners."
+  },
+  {
+   "id": "Team/Planning rhythm",
+   "title": "Planning rhythm",
+   "folder": "Team",
+   "path": "Team/Planning rhythm.md",
+   "tags": [
+    "meeting",
+    "roadmap"
+   ],
+   "excerpt": "Six weeks of work, one week to repair and tidy. The plan is one page and starts from Roadmap 2027."
+  },
+  {
+   "id": "Team/Retrospectives",
+   "title": "Retrospectives",
+   "folder": "Team",
+   "path": "Team/Retrospectives.md",
+   "tags": [
+    "retro",
+    "meeting"
+   ],
+   "excerpt": "What helped, what hurt, one change. The best ones became notes: Lean week, Post-mortem: wrong assist level."
+  },
+  {
+   "id": "Team/Risk register",
+   "title": "Risk register",
+   "folder": "Team",
+   "path": "Team/Risk register.md",
+   "tags": [
+    "risk"
+   ],
+   "excerpt": "Eight risks, each with an owner. The top one is Single-source parts, the second is cash in winter. Needs Second motor supplier and Cash plan for winter."
+  },
+  {
+   "id": "Team/Salary bands",
+   "title": "Salary bands",
+   "folder": "Team",
+   "path": "Team/Salary bands.md",
+   "tags": [
+    "people"
+   ],
+   "excerpt": "Four bands, published inside the company, reviewed each spring. The formula is part of How we work."
+  },
+  {
+   "id": "Team/Training budget",
+   "title": "Training budget",
+   "folder": "Team",
+   "path": "Team/Training budget.md",
+   "tags": [
+    "people"
+   ],
+   "excerpt": "Each person has a budget and five days. Two welders used it for the course behind Crack inspection."
+  },
+  {
+   "id": "Team/Voice and tone",
+   "title": "Voice and tone",
+   "folder": "Team",
+   "path": "Team/Voice and tone.md",
+   "tags": [
+    "writing"
+   ],
+   "excerpt": "Plain words. Say what broke, what we did, what happens next. Used in Newsletter and Support macros."
+  },
+  {
+   "id": "Team/Weekend rides",
+   "title": "Weekend rides",
+   "folder": "Team",
+   "path": "Team/Weekend rides.md",
+   "tags": [
+    "people"
+   ],
+   "excerpt": "First Sunday of the month, any bike, coffee included. Half of Test bike fleet shows up."
+  }
+ ],
+ "links": [
+  {
+   "from": "Customers/Courier ride-along notes",
+   "to": "Engineering/Box latch redesign"
+  },
+  {
+   "from": "Customers/Customer register",
+   "to": "Team/Data we do not collect"
+  },
+  {
+   "from": "Customers/Customer stories",
+   "to": "Customers/Harbour Bakery"
+  },
+  {
+   "from": "Customers/Customer stories",
+   "to": "Customers/Green Lane Nursery"
+  },
+  {
+   "from": "Customers/Dealers",
+   "to": "Product/Pricing"
+  },
+  {
+   "from": "Customers/Demo bikes",
+   "to": "Operations/Demand forecast"
+  },
+  {
+   "from": "Customers/Families",
+   "to": "Customers/Interviews with city parents"
+  },
+  {
+   "from": "Customers/Fleet customers",
+   "to": "Operations/Service partners"
+  },
+  {
+   "from": "Customers/Fleet customers",
+   "to": "Customers/Fleet terms"
+  },
+  {
+   "from": "Customers/Green Lane Nursery",
+   "to": "Product/Child bench"
+  },
+  {
+   "from": "Customers/Harbour Bakery",
+   "to": "Product/Battery swap"
+  },
+  {
+   "from": "Customers/Harbour Bakery",
+   "to": "Product/Lockable lid"
+  },
+  {
+   "from": "Customers/Interviews with city parents",
+   "to": "Product/Wren"
+  },
+  {
+   "from": "Customers/Interviews with city parents",
+   "to": "Product/Heron"
+  },
+  {
+   "from": "Customers/Municipal gardeners",
+   "to": "Customers/Pilot scorecard"
+  },
+  {
+   "from": "Customers/Newsletter",
+   "to": "Engineering/Lessons from F1"
+  },
+  {
+   "from": "Customers/Objections",
+   "to": "Customers/Insurance partner"
+  },
+  {
+   "from": "Customers/Pilot scorecard",
+   "to": "Customers/Municipal gardeners"
+  },
+  {
+   "from": "Customers/Reviews we learned from",
+   "to": "Product/Kickstand"
+  },
+  {
+   "from": "Customers/Reviews we learned from",
+   "to": "Product/Rain canopy"
+  },
+  {
+   "from": "Customers/Showroom",
+   "to": "Customers/Objections"
+  },
+  {
+   "from": "Customers/Support macros",
+   "to": "Team/Voice and tone"
+  },
+  {
+   "from": "Customers/Tideway Couriers",
+   "to": "Customers/Courier ride-along notes"
+  },
+  {
+   "from": "Customers/Tideway Couriers",
+   "to": "Customers/Fleet terms"
+  },
+  {
+   "from": "Customers/Top support topics",
+   "to": "Operations/Weekly quality review"
+  },
+  {
+   "from": "Customers/Trades",
+   "to": "Product/Lockable lid"
+  },
+  {
+   "from": "Customers/Unboxing sessions",
+   "to": "Product/Assembly guide"
+  },
+  {
+   "from": "Customers/What riders do in week one",
+   "to": "Product/Display"
+  },
+  {
+   "from": "Engineering/Battery pack",
+   "to": "Product/Battery swap"
+  },
+  {
+   "from": "Engineering/Battery pack",
+   "to": "Operations/Shipping batteries"
+  },
+  {
+   "from": "Engineering/Battery range model",
+   "to": "Engineering/Range in winter"
+  },
+  {
+   "from": "Engineering/Bearing choice",
+   "to": "Operations/Spare parts catalogue"
+  },
+  {
+   "from": "Engineering/Belt drive alignment",
+   "to": "Product/Decision - belt over chain"
+  },
+  {
+   "from": "Engineering/Bill of materials",
+   "to": "Operations/Supplier scorecard"
+  },
+  {
+   "from": "Engineering/Box latch redesign",
+   "to": "Product/Modular box"
+  },
+  {
+   "from": "Engineering/Brake test protocol",
+   "to": "Research/Standard for cargo bikes"
+  },
+  {
+   "from": "Engineering/Brakes",
+   "to": "Engineering/Brake test protocol"
+  },
+  {
+   "from": "Engineering/CAD conventions",
+   "to": "Team/Onboarding"
+  },
+  {
+   "from": "Engineering/Charger",
+   "to": "Customers/Interviews with city parents"
+  },
+  {
+   "from": "Engineering/Crack inspection",
+   "to": "Operations/Incoming inspection"
+  },
+  {
+   "from": "Engineering/Display firmware",
+   "to": "Engineering/Service tool"
+  },
+  {
+   "from": "Engineering/Display firmware",
+   "to": "Engineering/Firmware release"
+  },
+  {
+   "from": "Engineering/Drop and shake test",
+   "to": "Engineering/Fatigue test rig"
+  },
+  {
+   "from": "Engineering/Fatigue test rig",
+   "to": "Engineering/Rig maintenance"
+  },
+  {
+   "from": "Engineering/Firmware release",
+   "to": "Engineering/Post-mortem - wrong assist level"
+  },
+  {
+   "from": "Engineering/Fork flex above 60 kg",
+   "to": "Customers/Courier ride-along notes"
+  },
+  {
+   "from": "Engineering/Frame platform F2",
+   "to": "Engineering/Fatigue test rig"
+  },
+  {
+   "from": "Engineering/Frame platform F2",
+   "to": "Engineering/Lessons from F1"
+  },
+  {
+   "from": "Engineering/Lessons from F1",
+   "to": "Engineering/Crack inspection"
+  },
+  {
+   "from": "Engineering/Motor tuning",
+   "to": "Product/Wren"
+  },
+  {
+   "from": "Engineering/Motor tuning",
+   "to": "Engineering/Ride data logger"
+  },
+  {
+   "from": "Engineering/Post-mortem - wrong assist level",
+   "to": "Engineering/Firmware release"
+  },
+  {
+   "from": "Engineering/Range in winter",
+   "to": "Engineering/Ride data logger"
+  },
+  {
+   "from": "Engineering/Ride data logger",
+   "to": "Team/Data we do not collect"
+  },
+  {
+   "from": "Engineering/Service tool",
+   "to": "Operations/Service partners"
+  },
+  {
+   "from": "Engineering/Steering geometry",
+   "to": "Customers/What riders do in week one"
+  },
+  {
+   "from": "Engineering/Test bike fleet",
+   "to": "Operations/Weekly quality review"
+  },
+  {
+   "from": "Engineering/Tilting linkage",
+   "to": "Engineering/Bearing choice"
+  },
+  {
+   "from": "Engineering/Tilting linkage",
+   "to": "Product/Bittern"
+  },
+  {
+   "from": "Engineering/Wiring harness",
+   "to": "Operations/Assembly line"
+  },
+  {
+   "from": "Index",
+   "to": "Product/Heron"
+  },
+  {
+   "from": "Index",
+   "to": "Product/Heron Long"
+  },
+  {
+   "from": "Index",
+   "to": "Product/Wren"
+  },
+  {
+   "from": "Index",
+   "to": "Product/Bittern"
+  },
+  {
+   "from": "Index",
+   "to": "Product/Roadmap 2027"
+  },
+  {
+   "from": "Index",
+   "to": "Product/Product principles"
+  },
+  {
+   "from": "Index",
+   "to": "Operations/Assembly line"
+  },
+  {
+   "from": "Index",
+   "to": "Engineering/Frame platform F2"
+  },
+  {
+   "from": "Index",
+   "to": "Engineering/Battery pack"
+  },
+  {
+   "from": "Index",
+   "to": "Customers/Families"
+  },
+  {
+   "from": "Index",
+   "to": "Customers/Trades"
+  },
+  {
+   "from": "Index",
+   "to": "Customers/Fleet customers"
+  },
+  {
+   "from": "Index",
+   "to": "Team/How we work"
+  },
+  {
+   "from": "Index",
+   "to": "Team/Decision log"
+  },
+  {
+   "from": "Index",
+   "to": "Team/Planning rhythm"
+  },
+  {
+   "from": "Index",
+   "to": "Research/Market map"
+  },
+  {
+   "from": "Index",
+   "to": "Research/Standard for cargo bikes"
+  },
+  {
+   "from": "Operations/Assembly line",
+   "to": "Engineering/Wiring harness"
+  },
+  {
+   "from": "Operations/Assembly line",
+   "to": "Operations/Workshop floor plan"
+  },
+  {
+   "from": "Operations/Delivery",
+   "to": "Customers/Top support topics"
+  },
+  {
+   "from": "Operations/Demand forecast",
+   "to": "Team/Planning rhythm"
+  },
+  {
+   "from": "Operations/Final check",
+   "to": "Operations/Delivery"
+  },
+  {
+   "from": "Operations/Homologation",
+   "to": "Research/Standard for cargo bikes"
+  },
+  {
+   "from": "Operations/Incoming inspection",
+   "to": "Operations/Supplier scorecard"
+  },
+  {
+   "from": "Operations/Lead times",
+   "to": "Operations/Demand forecast"
+  },
+  {
+   "from": "Operations/Lean week",
+   "to": "Operations/Assembly line"
+  },
+  {
+   "from": "Operations/Motor supplier",
+   "to": "Operations/Purchasing"
+  },
+  {
+   "from": "Operations/Paint line",
+   "to": "Product/Colour range"
+  },
+  {
+   "from": "Operations/Purchasing",
+   "to": "Operations/Lead times"
+  },
+  {
+   "from": "Operations/Recall drill",
+   "to": "Customers/Customer register"
+  },
+  {
+   "from": "Operations/Returns",
+   "to": "Research/Fit study"
+  },
+  {
+   "from": "Operations/Service interval data",
+   "to": "Product/Decision - belt over chain"
+  },
+  {
+   "from": "Operations/Service partners",
+   "to": "Engineering/Service tool"
+  },
+  {
+   "from": "Operations/Shipping batteries",
+   "to": "Operations/Homologation"
+  },
+  {
+   "from": "Operations/Single-source parts",
+   "to": "Engineering/Belt drive alignment"
+  },
+  {
+   "from": "Operations/Spare parts catalogue",
+   "to": "Product/Product principles"
+  },
+  {
+   "from": "Operations/Stock levels",
+   "to": "Operations/Spare parts catalogue"
+  },
+  {
+   "from": "Operations/Supplier scorecard",
+   "to": "Operations/Purchasing"
+  },
+  {
+   "from": "Operations/Tube supplier",
+   "to": "Operations/Incoming inspection"
+  },
+  {
+   "from": "Operations/Weekly quality review",
+   "to": "Engineering/Test bike fleet"
+  },
+  {
+   "from": "Operations/Weekly quality review",
+   "to": "Customers/Top support topics"
+  },
+  {
+   "from": "Operations/Welding jigs",
+   "to": "Product/Decision - one frame size"
+  },
+  {
+   "from": "Operations/Workshop floor plan",
+   "to": "Operations/Lean week"
+  },
+  {
+   "from": "Operations/Workshop safety",
+   "to": "Team/Monday stand-up"
+  },
+  {
+   "from": "Product/Accessory roadmap",
+   "to": "Product/Rain canopy"
+  },
+  {
+   "from": "Product/Accessory roadmap",
+   "to": "Product/Lockable lid"
+  },
+  {
+   "from": "Product/Accessory roadmap",
+   "to": "Product/Modular box"
+  },
+  {
+   "from": "Product/Accessory roadmap",
+   "to": "Product/How we say no"
+  },
+  {
+   "from": "Product/Assembly guide",
+   "to": "Customers/Unboxing sessions"
+  },
+  {
+   "from": "Product/Battery swap",
+   "to": "Engineering/Battery pack"
+  },
+  {
+   "from": "Product/Battery swap",
+   "to": "Customers/Harbour Bakery"
+  },
+  {
+   "from": "Product/Bittern",
+   "to": "Engineering/Tilting linkage"
+  },
+  {
+   "from": "Product/Bittern",
+   "to": "Engineering/Bill of materials"
+  },
+  {
+   "from": "Product/Child bench",
+   "to": "Research/Standard for cargo bikes"
+  },
+  {
+   "from": "Product/Colour range",
+   "to": "Operations/Paint line"
+  },
+  {
+   "from": "Product/Decision - belt over chain",
+   "to": "Operations/Service interval data"
+  },
+  {
+   "from": "Product/Decision - belt over chain",
+   "to": "Operations/Single-source parts"
+  },
+  {
+   "from": "Product/Decision - no app at launch",
+   "to": "Product/Product principles"
+  },
+  {
+   "from": "Product/Decision - no app at launch",
+   "to": "Customers/What riders do in week one"
+  },
+  {
+   "from": "Product/Decision - one frame size",
+   "to": "Operations/Welding jigs"
+  },
+  {
+   "from": "Product/Decision - one frame size",
+   "to": "Research/Fit study"
+  },
+  {
+   "from": "Product/Display",
+   "to": "Engineering/Display firmware"
+  },
+  {
+   "from": "Product/Heron Long",
+   "to": "Engineering/Frame platform F2"
+  },
+  {
+   "from": "Product/Heron Long",
+   "to": "Engineering/Fork flex above 60 kg"
+  },
+  {
+   "from": "Product/Heron Long",
+   "to": "Customers/Fleet customers"
+  },
+  {
+   "from": "Product/Heron",
+   "to": "Engineering/Frame platform F2"
+  },
+  {
+   "from": "Product/Heron",
+   "to": "Product/Rain canopy"
+  },
+  {
+   "from": "Product/Heron",
+   "to": "Product/Child bench"
+  },
+  {
+   "from": "Product/How we say no",
+   "to": "Product/Roadmap 2027"
+  },
+  {
+   "from": "Product/Kickstand",
+   "to": "Engineering/Drop and shake test"
+  },
+  {
+   "from": "Product/Launch checklist",
+   "to": "Product/Assembly guide"
+  },
+  {
+   "from": "Product/Launch checklist",
+   "to": "Customers/Support macros"
+  },
+  {
+   "from": "Product/Launch checklist",
+   "to": "Customers/Newsletter"
+  },
+  {
+   "from": "Product/Lights",
+   "to": "Operations/Homologation"
+  },
+  {
+   "from": "Product/Lockable lid",
+   "to": "Customers/Courier ride-along notes"
+  },
+  {
+   "from": "Product/Modular box",
+   "to": "Operations/Spare parts catalogue"
+  },
+  {
+   "from": "Product/Modular box",
+   "to": "Engineering/Box latch redesign"
+  },
+  {
+   "from": "Product/Pricing",
+   "to": "Customers/Demo bikes"
+  },
+  {
+   "from": "Product/Pricing",
+   "to": "Engineering/Bill of materials"
+  },
+  {
+   "from": "Product/Product naming",
+   "to": "Team/Names we rejected"
+  },
+  {
+   "from": "Product/Product principles",
+   "to": "Product/Decision - no app at launch"
+  },
+  {
+   "from": "Product/Rain canopy",
+   "to": "Customers/Top support topics"
+  },
+  {
+   "from": "Product/Rain canopy",
+   "to": "Research/Canopy fabric test"
+  },
+  {
+   "from": "Product/Roadmap 2027",
+   "to": "Product/Wren"
+  },
+  {
+   "from": "Product/Roadmap 2027",
+   "to": "Product/Battery swap"
+  },
+  {
+   "from": "Product/Roadmap 2027",
+   "to": "Product/Heron"
+  },
+  {
+   "from": "Product/Roadmap 2027",
+   "to": "Team/Planning rhythm"
+  },
+  {
+   "from": "Product/Wren",
+   "to": "Customers/Interviews with city parents"
+  },
+  {
+   "from": "Product/Wren",
+   "to": "Engineering/Motor tuning"
+  },
+  {
+   "from": "Research/Battery recycling",
+   "to": "Operations/Shipping batteries"
+  },
+  {
+   "from": "Research/Belt materials",
+   "to": "Engineering/Belt drive alignment"
+  },
+  {
+   "from": "Research/Canopy fabric test",
+   "to": "Product/Rain canopy"
+  },
+  {
+   "from": "Research/Cargo bikes in snow",
+   "to": "Engineering/Range in winter"
+  },
+  {
+   "from": "Research/Cell chemistry",
+   "to": "Engineering/Battery pack"
+  },
+  {
+   "from": "Research/City parking",
+   "to": "Product/Heron"
+  },
+  {
+   "from": "Research/Competitor teardown",
+   "to": "Engineering/Crack inspection"
+  },
+  {
+   "from": "Research/Fit study",
+   "to": "Product/Decision - one frame size"
+  },
+  {
+   "from": "Research/Flax panels",
+   "to": "Product/Modular box"
+  },
+  {
+   "from": "Research/Load and posture",
+   "to": "Product/Heron Long"
+  },
+  {
+   "from": "Research/Market map",
+   "to": "Customers/Dealers"
+  },
+  {
+   "from": "Research/Noise",
+   "to": "Engineering/Box latch redesign"
+  },
+  {
+   "from": "Research/Reading notes - repair",
+   "to": "Product/Product principles"
+  },
+  {
+   "from": "Research/Reading notes - small factories",
+   "to": "Operations/Lean week"
+  },
+  {
+   "from": "Research/Recycled steel",
+   "to": "Operations/Tube supplier"
+  },
+  {
+   "from": "Research/Second life",
+   "to": "Operations/Spare parts catalogue"
+  },
+  {
+   "from": "Research/Solar box lid",
+   "to": "Engineering/Battery range model"
+  },
+  {
+   "from": "Research/Stability of long bikes",
+   "to": "Engineering/Steering geometry"
+  },
+  {
+   "from": "Research/Standard for cargo bikes",
+   "to": "Engineering/Brake test protocol"
+  },
+  {
+   "from": "Research/Subsidies",
+   "to": "Operations/Demand forecast"
+  },
+  {
+   "from": "Research/Traffic counts",
+   "to": "Research/Market map"
+  },
+  {
+   "from": "Research/Tyres and rolling resistance",
+   "to": "Engineering/Battery range model"
+  },
+  {
+   "from": "Research/Why people sell their cargo bike",
+   "to": "Research/Second life"
+  },
+  {
+   "from": "Team/Budget",
+   "to": "Operations/Stock levels"
+  },
+  {
+   "from": "Team/Data we do not collect",
+   "to": "Product/Display"
+  },
+  {
+   "from": "Team/Decision log",
+   "to": "Product/Decision - no app at launch"
+  },
+  {
+   "from": "Team/Decision log",
+   "to": "Product/Decision - one frame size"
+  },
+  {
+   "from": "Team/Decision log",
+   "to": "Product/Decision - belt over chain"
+  },
+  {
+   "from": "Team/Hiring",
+   "to": "Team/Open roles"
+  },
+  {
+   "from": "Team/How we work",
+   "to": "Index"
+  },
+  {
+   "from": "Team/Library",
+   "to": "Research/Reading notes - repair"
+  },
+  {
+   "from": "Team/Meeting notes - spring review",
+   "to": "Product/Bittern"
+  },
+  {
+   "from": "Team/Meeting notes - spring review",
+   "to": "Product/Battery swap"
+  },
+  {
+   "from": "Team/Monday stand-up",
+   "to": "Operations/Assembly line"
+  },
+  {
+   "from": "Team/Names we rejected",
+   "to": "Product/Product naming"
+  },
+  {
+   "from": "Team/Onboarding",
+   "to": "Engineering/CAD conventions"
+  },
+  {
+   "from": "Team/Onboarding",
+   "to": "Customers/Support macros"
+  },
+  {
+   "from": "Team/Open roles",
+   "to": "Engineering/Display firmware"
+  },
+  {
+   "from": "Team/Open roles",
+   "to": "Operations/Service partners"
+  },
+  {
+   "from": "Team/Planning rhythm",
+   "to": "Product/Roadmap 2027"
+  },
+  {
+   "from": "Team/Retrospectives",
+   "to": "Operations/Lean week"
+  },
+  {
+   "from": "Team/Retrospectives",
+   "to": "Engineering/Post-mortem - wrong assist level"
+  },
+  {
+   "from": "Team/Risk register",
+   "to": "Operations/Single-source parts"
+  },
+  {
+   "from": "Team/Salary bands",
+   "to": "Team/How we work"
+  },
+  {
+   "from": "Team/Training budget",
+   "to": "Engineering/Crack inspection"
+  },
+  {
+   "from": "Team/Voice and tone",
+   "to": "Customers/Newsletter"
+  },
+  {
+   "from": "Team/Voice and tone",
+   "to": "Customers/Support macros"
+  },
+  {
+   "from": "Team/Weekend rides",
+   "to": "Engineering/Test bike fleet"
+  }
+ ],
+ "missing": [
+  {
+   "title": "Warranty terms",
+   "from": [
+    "Customers/Fleet terms",
+    "Product/Pricing",
+    "Research/Second life",
+    "Team/Meeting notes - spring review"
+   ]
+  },
+  {
+   "title": "Heron Light",
+   "from": [
+    "Product/Heron",
+    "Product/Roadmap 2027",
+    "Team/Meeting notes - spring review"
+   ]
+  },
+  {
+   "title": "Cash plan for winter",
+   "from": [
+    "Team/Budget",
+    "Team/Risk register"
+   ]
+  },
+  {
+   "title": "Dealer handbook",
+   "from": [
+    "Customers/Dealers",
+    "Operations/Service partners"
+   ]
+  },
+  {
+   "title": "Second motor supplier",
+   "from": [
+    "Operations/Single-source parts",
+    "Team/Risk register"
+   ]
+  },
+  {
+   "title": "Wall dock",
+   "from": [
+    "Customers/Harbour Bakery",
+    "Product/Battery swap"
+   ]
+  },
+  {
+   "title": "Winter tyre test",
+   "from": [
+    "Engineering/Range in winter",
+    "Research/Tyres and rolling resistance"
+   ]
+  },
+  {
+   "title": "Homologation Norway",
+   "from": [
+    "Operations/Homologation"
+   ]
+  },
+  {
+   "title": "Interview questions",
+   "from": [
+    "Team/Hiring"
+   ]
+  },
+  {
+   "title": "Night visibility study",
+   "from": [
+    "Product/Lights"
+   ]
+  }
+ ]
+}
