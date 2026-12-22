@@ -98,9 +98,10 @@ async function save(page) {
     const image = await createImageBitmap(await new Promise((r, no) => { const i = new Image(); i.onload = () => r(i); i.onerror = no; i.src = src; }));
     const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     c.canvas.width = image.width; c.canvas.height = image.height;
+    c.fillRect(0, 0, image.width, image.height); // black behind it, so transparent parts count as dark
     c.drawImage(image, 0, 0);
-    const lit = (x, y, w, h) => { const { data } = c.getImageData(x, y, w, h); let n = 0; for (let i = 0; i < data.length; i += 4) if (data[i] + data[i + 1] + data[i + 2] > 200) n++; return n / (w * h); };
-    return { width: image.width, height: image.height, middle: lit(image.width / 4, image.height / 4, image.width / 2, image.height / 2), corner: lit(image.width - 220, image.height - 60, 210, 50) };
+    const lit = (x, y, w, h, over = 200) => { const { data } = c.getImageData(x, y, w, h); let n = 0; for (let i = 0; i < data.length; i += 4) if (data[i] + data[i + 1] + data[i + 2] > over) n++; return n / (w * h); };
+    return { width: image.width, height: image.height, middle: lit(image.width / 4, image.height / 4, image.width / 2, image.height / 2), corner: lit(image.width - 220, image.height - 60, 210, 50), glow: lit(image.width / 4, image.height / 4, image.width / 2, image.height / 2, 40) };
   }, 'data:image/png;base64,' + png.toString('base64'));
   return { name: download.suggestedFilename(), texts, picture };
 }
@@ -117,7 +118,9 @@ test('saves the scene as a picture, with titles for the demo and without if aske
   expect(a.texts).toEqual(expect.arrayContaining(['Engineering', 'Heron', 'Second Brain 3D']));
   expect(await size()).toBe(before);
   await page.locator('label[for=titles]').click();
-  expect((await save(page)).texts).toEqual(['Second Brain 3D']);
+  const b = await save(page);
+  expect(b.texts).toEqual(['Second Brain 3D']);
+  expect(b.picture.glow).toBeGreaterThan(0.5); // the particles too: discs and links alone give 0.39
   expect(problems).toEqual([]);
 });
 
