@@ -30,9 +30,10 @@ try {
   await writeFile(out, JSON.stringify(graph, null, 1) + '\n');
 
   const folders = new Set(graph.notes.map((n) => n.folder).filter(Boolean)).size;
-  console.log(`${graph.notes.length} notes in ${folders} folders, ${graph.links.length} links.`);
+  const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  console.log(`${count(graph.notes.length, 'note')} in ${count(folders, 'folder')}, ${count(graph.links.length, 'link')}.`);
   const few = (list, line) => { list.slice(0, 5).forEach((x) => console.log('  ' + line(x))); if (list.length > 5) console.log(`  and ${list.length - 5} more`); };
-  if (graph.missing.length) { console.log(`${graph.missing.length} linked notes do not exist yet; the map shows them as "not written yet":`); few(graph.missing, (m) => `${m.title}  (linked from ${m.from.length})`); }
+  if (graph.missing.length) { console.log(`Linked but not written yet: ${count(graph.missing.length, 'note')}. The map shows them as hollow rings:`); few(graph.missing, (m) => `${m.title}  (linked from ${m.from.length})`); }
   if (ambiguous.length) { console.log(`${ambiguous.length} link targets match more than one note:`); few(ambiguous, (a) => `${a.target}  -> ${a.chosen}`); }
   console.log(`\nWritten to ${relative(from, out) || out}. Now run: npm start`);
 } catch (error) {

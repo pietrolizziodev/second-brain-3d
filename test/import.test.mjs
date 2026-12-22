@@ -101,7 +101,7 @@ test('home note, aliases and missing excerpts', async () => {
 test('the command writes a file the app can read, and fails clearly', async () => {
   const dir = await vault({ 'A.md': '[[B]]', 'B.md': '' }), out = join(dir, 'out.json');
   const { stdout } = await run('node', ['bin/import.mjs', dir, '--name', 'Mine', '--out', out], { cwd: root });
-  assert.match(stdout, /2 notes in 0 folders, 1 links/);
+  assert.match(stdout, /2 notes in 0 folders, 1 link\./);
   assert.equal(buildGraph(JSON.parse(await readFile(out, 'utf8'))).name, 'Mine');
   await assert.rejects(run('node', ['bin/import.mjs', join(dir, 'nope')], { cwd: root }), /Not a folder/);
   await assert.rejects(importVault(await vault({ 'x.txt': '' })), /No Markdown notes/);
