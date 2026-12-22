@@ -149,3 +149,27 @@ test('turning the window tall rebuilds a diagram to fit', async ({ page }) => {
   await page.setViewportSize({ width: 700, height: 1000 });
   await expect.poll(width).toBeLessThan(1150);
 });
+
+for (const [name, size] of [['wide', [1280, 800]], ['tall', [700, 1000]], ['small', [1000, 600]]]) {
+  test(`bubbles: titles of notes not written yet stay off the discs and outside their bubble, ${name} window`, async ({ page }) => {
+    await page.setViewportSize({ width: size[0], height: size[1] });
+    await open(page, 'bubbles');
+    const { shown, covered, inwards } = await page.evaluate(() => {
+      const { view, graph } = window.secondBrain, shown = [], covered = [], inwards = [];
+      const discs = graph.nodes.filter((n) => n.slot.r).map((n) => n.screen);
+      for (const [n, [left, top, right, bottom]] of view.overlay.labelled) {
+        if (n.kind !== 'missing') continue;
+        shown.push(n.label);
+        // Distance from the centre of each disc to the closest point of the title.
+        const gap = (d) => Math.hypot(d.x - Math.max(left, Math.min(d.x, right)), d.y - Math.max(top, Math.min(d.y, bottom))) - d.r;
+        if (discs.some((d) => gap(d) < 0)) covered.push(n.label);
+        const [x, y] = n.slot.out, across = (left + right) / 2 - n.screen.x, down = (top + bottom) / 2 - n.screen.y;
+        if (across * x - down * y <= 0) inwards.push(n.label);
+      }
+      return { shown, covered, inwards };
+    });
+    expect(covered).toEqual([]);
+    expect(inwards).toEqual([]);
+    expect(shown.length, 'hiding them all would be too easy').toBeGreaterThanOrEqual(3);
+  });
+}

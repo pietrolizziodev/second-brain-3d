@@ -16,7 +16,7 @@ export class Overlay {
   /** Drops what was remembered about the nodes, for when others take their place. */
   forget() {
     this.widths = new Map();
-    this.labelled = new Set();
+    this.labelled = new Map(); // node -> the box of its title
   }
 
   /** `pulse` maps nodes to hops from the selection; `pulseAt` is how many hops the signal has covered. */
@@ -110,7 +110,8 @@ export class Overlay {
     }
     const hits = (list, box) => list.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
     // Slanted titles are compared with each other in their own, turned frame.
-    const placed = tilt ? [] : reserved.slice(), next = new Set();
+    const placed = tilt ? [] : reserved.slice(), next = new Map();
+    const discs = shown.filter((n) => n.slot.r).map(({ screen: { x, y, r } }) => [x - r, y - r, x + r, y + r]);
     for (const n of [...score.keys()].sort((a, b) => score.get(b) - score.get(a))) {
       if (next.size >= (flat ? 300 : MAX_LABELS)) break;
       const big = n.tier === 0, font = (big ? '600 12px ' : '11px ') + this.font;
@@ -127,8 +128,18 @@ export class Overlay {
         text = text.slice(0, keep).trimEnd() + '…';
         w = c.measureText(text).width;
       }
-      const right = x + r + 6 + w < camera.width - 4, left = within ? x - w / 2 : right || tilt ? x + r + 6 : x - r - 6 - w;
-      const box = [left - 3, y - 8, left + w + 3, y + 8];
+      const right = x + r + 6 + w < camera.width - 4;
+      let left = within ? x - w / 2 : right || tilt ? x + r + 6 : x - r - 6 - w, line = y;
+      const around = () => [left - 3, line - 8, left + w + 3, line + 8];
+      if (n.slot.out) { // outwards: beside the node or above or below it, whichever is more outwards and free
+        const [dx, dy] = n.slot.out, beside = [dx > 0 ? x + r + 6 : x - r - 6 - w, y], over = [x - w / 2, y - Math.sign(dy) * (r + 12)];
+        const spots = Math.abs(dx) > 0.4 ? [beside, over] : [over, beside];
+        const inside = (spot) => spot[0] > 4 && spot[0] + w < camera.width - 4;
+        const free = spots.find((spot) => { [left, line] = spot; return inside(spot) && !hits(placed, around()) && !hits(discs, around()); });
+        if (!free && !above) continue;
+        [left, line] = free || spots.find(inside) || spots[0];
+      }
+      const box = around();
       if (tilt) {
         const u = x * cos + y * sin, v = y * cos - x * sin, end = [x + (r + 6 + w) * cos, y + (r + 6 + w) * sin];
         box.splice(0, 4, u + r + 3, v - 7, u + r + 9 + w, v + 7);
@@ -136,13 +147,13 @@ export class Overlay {
       }
       if (!above && hits(placed, box)) continue;
       placed.push(box);
-      next.add(n);
+      next.set(n, box);
       const lit = !active || active.has(n) || n === hovered;
       c.globalAlpha = !lit ? 0.35 : big || active || n === hovered ? 1 : 0.8;
       const style = { font, color: big ? '#ffe2b8' : undefined };
       if (tilt) { c.save(); c.translate(x, y); c.rotate(tilt); this.text(c, text, r + 6, 4, style); c.restore(); }
       else if (within) { c.fillStyle = '#1a1206'; c.fillText(text, left, y + 4); }
-      else this.text(c, text, left, y + 4, style);
+      else this.text(c, text, left, line + 4, style);
     }
     this.labelled = next;
   }

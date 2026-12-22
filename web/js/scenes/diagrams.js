@@ -1,6 +1,7 @@
 // Flat scenes, seen from the front: dragging moves them instead of turning them.
 // They fill the rectangle `box` whatever the number of notes, so more notes mean
-// a finer drawing, not a wider one. `bend` gives the two control points of a link.
+// a finer drawing, not a wider one. `bend` gives the two control points of a link,
+// and `out` in a slot the side of the node that its title goes to.
 import { TAU, PI, clamp } from '../math.js';
 
 const FLAT = PI / 2; // tilt that lays a ring drawn on the ground against the screen
@@ -180,7 +181,7 @@ const bubbles = {
         around.forEach((e, i) => { const t = from + (i / around.length) * TAU; P([Math.cos(t) * (r + 4 * k), 0, Math.sin(t) * (r + 4 * k)], e.kind === 'tag' ? TAG : WAITING, 0.4, 4.2 * k, { ...ring, c: p, w }); });
       }
       const waiting = nodes.filter((n) => n.tier === 3 && n.sector === g.sector);
-      waiting.forEach((n, i) => { const t = -PI / 2 + ((i + 0.5) / waiting.length - 0.5) * PI * 1.5; put(n, [c[0] + Math.cos(t) * radius, c[1] + Math.sin(t) * radius, 0]); });
+      waiting.forEach((n, i) => { const t = -PI / 2 + ((i + 0.5) / waiting.length - 0.5) * PI * 1.5; const out = [Math.cos(t), Math.sin(t)]; put(n, [c[0] + out[0] * radius, c[1] + out[1] * radius, 0], { out }); });
       for (let i = 0; i < QN(clamp(radius * 7, 300, 2600)); i++) { const t = R() * TAU, r = radius + (R() - 0.5) * 3; P([Math.cos(t) * r, 0, Math.sin(t) * r], g.color, 0.3, 3.4, { ...ring, c, w: 0.03 }); }
       for (let i = 0; i < QN(500); i++) { const t = R() * TAU, r = Math.sqrt(R()) * radius * 0.94; P([Math.cos(t) * r, -20, Math.sin(t) * r], g.color, 0.045, radius * 0.09 + 6, { ...ring, c }); }
     }
