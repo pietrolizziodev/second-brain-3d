@@ -1,6 +1,6 @@
 # Graph file
 
-The app reads one JSON file, `data/graph.json`. The importer writes it from a Markdown folder, but anything that can produce this shape works: a wiki export, a script over your bookmarks, a database query.
+The app reads one JSON file, `data/graph.json`. The importer writes it from a Markdown folder (in the page, **Open your notes** builds the same shape in memory), but anything that can produce this shape works: a wiki export, a script over your bookmarks, a database query.
 
 ```json
 {
