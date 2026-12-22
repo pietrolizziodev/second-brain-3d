@@ -1,0 +1,7 @@
+# Generated from your own notes: never commit it
+/vault/
+
+node_modules/
+/test-results/
+/playwright-report/
+.DS_Store
