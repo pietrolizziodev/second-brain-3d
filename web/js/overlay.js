@@ -1,0 +1,121 @@
+// The 2D canvas above the particles: links, node discs and labels, plus the
+// screen position of every node, which picking relies on.
+import { TAU } from './math.js';
+import { LINKS, colorOf } from './graph.js';
+
+const MAX_LABELS = 70;
+
+export class Overlay {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.font = getComputedStyle(canvas).fontFamily;
+    this.widths = new Map();
+    this.labelled = new Set();
+  }
+
+  /** `pulse` maps nodes to hops from the selection; `pulseAt` is how many hops the signal has covered. */
+  draw({ nodes, edges, camera, ratio, time, scene, active, selected, hovered, pulse, pulseAt, sparks, background, reserved }) {
+    const c = this.ctx;
+    c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    c.clearRect(0, 0, camera.width, camera.height);
+    if (background) { c.fillStyle = '#050507'; c.fillRect(0, 0, camera.width, camera.height); }
+
+    const shown = [];
+    for (const n of nodes) {
+      const at = n.visible ? camera.project(n.world) : null;
+      n.screen = at && { x: at[0], y: at[1], scale: at[2], r: Math.max(2, n.radius * at[2]) };
+      if (at) shown.push(n);
+    }
+    const dot = (x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
+
+    // Densely linked vaults would drown the scene, so resting links fade as their number grows.
+    const calm = Math.min(1, Math.sqrt(140 / edges.length));
+    c.globalCompositeOperation = 'lighter';
+    c.lineCap = 'round';
+    edges.forEach((e, i) => {
+      const a = e.a.screen, b = e.b.screen;
+      if (!a || !b) return;
+      const on = active && active.has(e.a) && active.has(e.b) && (!selected || e.a === selected || e.b === selected);
+      const alpha = active ? (on ? 0.9 : 0.04 * calm) : (e.kind === 'folder' ? 0.22 : 0.36) * calm;
+      let dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.hypot(dx, dy), w = LINKS[e.kind].weight;
+      if (d < a.r + b.r + 9 || d > 6000) return;
+      dx /= d; dy /= d;
+      const x0 = a.x + dx * (a.r + 3.5), y0 = a.y + dy * (a.r + 3.5), x1 = b.x - dx * (b.r + 3.5), y1 = b.y - dy * (b.r + 3.5);
+      c.globalAlpha = alpha;
+      c.strokeStyle = LINKS[e.kind].color;
+      c.lineWidth = 0.5 + w * 0.6;
+      c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+
+      c.fillStyle = '#fff';
+      const ha = pulse && pulse.get(e.a), hb = pulse && pulse.get(e.b);
+      const f = ha != null && hb != null && ha !== hb ? pulseAt - Math.min(ha, hb) : -1;
+      if (f >= 0 && f <= 1) { const t = ha < hb ? f : 1 - f; c.globalAlpha = 1; dot(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 2.2); }
+      else if (sparks && (on || (!active && i % Math.ceil(edges.length / 400) === 0))) {
+        const t = (time * 0.3 * (0.6 + w) + i * 0.137) % 1;
+        c.globalAlpha = on ? 0.95 : 0.55;
+        dot(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, on ? 1.6 : 1.1);
+      }
+    });
+    c.globalCompositeOperation = 'source-over';
+
+    shown.sort((a, b) => a.screen.scale - b.screen.scale);
+    for (const n of shown) {
+      const { x, y, r, scale } = n.screen, lit = !active || active.has(n);
+      c.globalAlpha = lit ? 1 : 0.18;
+      if (scene.cam.dark && n.kind === 'root') {
+        const horizon = Math.max(r, 50 * scale);
+        c.fillStyle = '#000'; dot(x, y, horizon);
+        c.strokeStyle = '#ffd9a0'; c.lineWidth = 1; c.beginPath(); c.arc(x, y, horizon, 0, TAU); c.stroke();
+      } else if (n.kind === 'missing') { // hollow: there is nothing in it yet
+        c.fillStyle = '#08080a'; dot(x, y, r);
+        c.strokeStyle = colorOf(n); c.lineWidth = 1.3; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke();
+      } else { c.fillStyle = colorOf(n); dot(x, y, r); c.fillStyle = '#fffaf0'; dot(x, y, r * 0.42); }
+      if (n === selected || n === hovered) { c.globalAlpha = 1; c.strokeStyle = '#fff'; c.lineWidth = n === selected ? 1.6 : 1; c.beginPath(); c.arc(x, y, r + 4, 0, TAU); c.stroke(); }
+    }
+    this.labels(shown, { active, selected, hovered, camera, reserved });
+    c.globalAlpha = 1;
+  }
+
+  /** Most important first; a label that would cover another one is left out. */
+  labels(shown, { active, selected, hovered, camera, reserved }) {
+    const c = this.ctx, score = new Map();
+    for (const n of shown) {
+      const lit = active && active.has(n);
+      if (active && !lit && n !== hovered && n.tier !== 0) continue;
+      if (!active && n.tier > 1 && n !== hovered && n.screen.r < 6) continue;
+      score.set(n, (n === hovered ? 1e6 : 0) + (n === selected ? 1e5 : 0) + (lit ? 1e4 : 0) + (n.tier === 0 ? 1e3 : 0) + (this.labelled.has(n) ? 40 : 0) + n.degree * 4 + n.screen.scale * 20);
+    }
+    const placed = reserved.slice(), next = new Set();
+    for (const n of [...score.keys()].sort((a, b) => score.get(b) - score.get(a))) {
+      if (next.size >= MAX_LABELS) break;
+      const big = n.tier === 0, font = (big ? '600 12px ' : '11px ') + this.font, text = n.label.length > 34 ? n.label.slice(0, 33) + '…' : n.label;
+      c.font = font;
+      let w = this.widths.get(n);
+      if (!w) this.widths.set(n, (w = c.measureText(text).width));
+      const { x, y, r } = n.screen, right = x + r + 6 + w < camera.width - 4, left = right ? x + r + 6 : x - r - 6 - w;
+      if (x < 0 || x > camera.width || y < 0 || y > camera.height) continue;
+      const box = [left - 3, y - 8, left + w + 3, y + 8];
+      if (n !== hovered && n !== selected && placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
+      placed.push(box);
+      next.add(n);
+      const lit = !active || active.has(n) || n === hovered;
+      c.globalAlpha = !lit ? 0.35 : big || active || n === hovered ? 1 : 0.8;
+      c.lineWidth = 3; c.lineJoin = 'round'; c.strokeStyle = 'rgba(3,3,5,.85)'; c.strokeText(text, left, y + 4);
+      c.fillStyle = big ? '#ffe2b8' : '#f1f0ed'; c.fillText(text, left, y + 4);
+    }
+    this.labelled = next;
+  }
+
+  /** The visible node under a point, with extra slack for fingers. */
+  pick(nodes, x, y, slack) {
+    let best = null, distance = Infinity;
+    for (const n of nodes) {
+      if (!n.screen || !n.visible) continue;
+      const d = Math.hypot(x - n.screen.x, y - n.screen.y);
+      if (d <= Math.max(slack, n.screen.r + 7) && d < distance) { best = n; distance = d; }
+    }
+    return best;
+  }
+}
