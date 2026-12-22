@@ -13,7 +13,10 @@ const CROWDED = 16; // notes that fit side by side in one sector
 const NONE = {}, ORIGIN = [0, 0, 0];
 const TETRA = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(normalize);
 
-export function createBuilder(graph, { random: R, density = 1 }) {
+/** Size of the flat scenes: wide on a desktop, tall on a phone. */
+export const boxFor = (portrait) => (portrait ? [1150, 1750] : [2000, 1200]);
+
+export function createBuilder(graph, { random: R, density = 1, portrait = false }) {
   const out = [];
   const { nodes, edges, sectors: S } = graph;
   const rs = () => R() * 2 - 1;
@@ -32,13 +35,14 @@ export function createBuilder(graph, { random: R, density = 1 }) {
 
   return {
     out, nodes, edges, S, P, R, rs, density,
-    /** Places a node, with the same motion options as a particle. */
+    /** Places a node, with the same motion options as a particle; `r` sets its radius, `max` limits it, `room` is the width for its title. */
     put: (n, p, o) => { n.slot = Object.assign({ p, c: ORIGIN, tx: 0, tz: 0, w: 0, pu: 0, pf: 0, ph: 0 }, o); },
     /** Roughly gaussian, about -1.7..1.7. */
     ga: () => (R() + R() + R() - 1.5) * 1.15,
     sph: () => { const u = rs(), t = R() * TAU, q = Math.sqrt(1 - u * u); return [q * Math.cos(t), u, q * Math.sin(t)]; },
     /** Particle count, scaled down on small screens. */
     QN: (n) => Math.round(n * density),
+    box: boxFor(portrait),
     centers: sectorCenters(S),
     /** One direction per sector, as far apart as possible. */
     dirs: S <= 4 ? TETRA : Array.from({ length: S }, (_, i) => fibonacci(i, S)),

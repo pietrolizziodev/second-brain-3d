@@ -42,7 +42,7 @@ export class Overlay {
       const a = e.a.screen, b = e.b.screen;
       if (!a || !b) return;
       const on = active && active.has(e.a) && active.has(e.b) && (!selected || e.a === selected || e.b === selected);
-      const alpha = active ? (on ? 0.9 : 0.04 * calm) : (e.kind === 'folder' ? 0.22 : 0.36) * calm;
+      const alpha = active ? (on ? 0.9 : 0.04 * calm) : (e.kind === 'folder' ? 0.22 : 0.36) * calm * (scene.cam.links || 1);
       let dx = b.x - a.x, dy = b.y - a.y;
       const d = Math.hypot(dx, dy), w = LINKS[e.kind].weight;
       if (d < a.r + b.r + 9 || d > 6000) return;
@@ -51,16 +51,25 @@ export class Overlay {
       c.globalAlpha = alpha;
       c.strokeStyle = LINKS[e.kind].color;
       c.lineWidth = 0.5 + w * 0.6;
-      c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+      const via = scene.bend && scene.bend(e.a, e.b, e.kind);
+      let at = (t) => [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t];
+      c.beginPath(); c.moveTo(x0, y0);
+      if (via) {
+        const [p, q] = via.map((v) => camera.project(v));
+        c.bezierCurveTo(p[0], p[1], q[0], q[1], x1, y1);
+        at = (t) => { const u = 1 - t, k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]; return [k[0] * x0 + k[1] * p[0] + k[2] * q[0] + k[3] * x1, k[0] * y0 + k[1] * p[1] + k[2] * q[1] + k[3] * y1]; };
+      } else c.lineTo(x1, y1);
+      const drawn = on || !(scene.cam.quiet || (scene.bend && !via));
+      if (drawn) c.stroke();
 
       c.fillStyle = '#fff';
       const ha = pulse && pulse.get(e.a), hb = pulse && pulse.get(e.b);
       const f = ha != null && hb != null && ha !== hb ? pulseAt - Math.min(ha, hb) : -1;
-      if (f >= 0 && f <= 1) { const t = ha < hb ? f : 1 - f; c.globalAlpha = 1; dot(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 2.2); }
-      else if (sparks && (on || (!active && i % Math.ceil(edges.length / 400) === 0))) {
+      if (f >= 0 && f <= 1) { const t = ha < hb ? f : 1 - f; c.globalAlpha = 1; dot(...at(t), 2.2); }
+      else if (sparks && drawn && (on || (!active && i % Math.ceil(edges.length / 400) === 0))) {
         const t = (time * 0.3 * (0.6 + w) + i * 0.137) % 1;
         c.globalAlpha = on ? 0.95 : 0.55;
-        dot(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, on ? 1.6 : 1.1);
+        dot(...at(t), on ? 1.6 : 1.1);
       }
     });
     c.globalCompositeOperation = 'source-over';
@@ -76,10 +85,10 @@ export class Overlay {
       } else if (n.kind === 'missing') { // hollow: there is nothing in it yet
         c.fillStyle = '#08080a'; dot(x, y, r);
         c.strokeStyle = colorOf(n); c.lineWidth = 1.3; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke();
-      } else { c.fillStyle = colorOf(n); dot(x, y, r); c.fillStyle = '#fffaf0'; dot(x, y, r * 0.42); }
+      } else { c.fillStyle = colorOf(n); dot(x, y, r); if (!n.slot.r) { c.fillStyle = '#fffaf0'; dot(x, y, r * 0.42); } }
       if (n === selected || n === hovered) { c.globalAlpha = 1; c.strokeStyle = '#fff'; c.lineWidth = n === selected ? 1.6 : 1; c.beginPath(); c.arc(x, y, r + 4, 0, TAU); c.stroke(); }
     }
-    if (titles) this.labels(shown, { active, selected, hovered, camera, reserved });
+    if (titles) this.labels(shown, { active, selected, hovered, camera, reserved, scene });
     c.globalAlpha = 1;
   }
 
@@ -91,30 +100,49 @@ export class Overlay {
   }
 
   /** Most important first; a label that would cover another one is left out. */
-  labels(shown, { active, selected, hovered, camera, reserved }) {
-    const c = this.ctx, score = new Map();
+  labels(shown, { active, selected, hovered, camera, reserved, scene }) {
+    const c = this.ctx, score = new Map(), { flat, centred, tilt = 0 } = scene.cam, cos = Math.cos(tilt), sin = Math.sin(tilt);
     for (const n of shown) {
       const lit = active && active.has(n);
       if (active && !lit && n !== hovered && n.tier !== 0) continue;
-      if (!active && n.tier > 1 && n !== hovered && n.screen.r < 6) continue;
+      if (!flat && !active && n.tier > 1 && n !== hovered && n.screen.r < 6) continue;
       score.set(n, (n === hovered ? 1e6 : 0) + (n === selected ? 1e5 : 0) + (lit ? 1e4 : 0) + (n.tier === 0 ? 1e3 : 0) + (this.labelled.has(n) ? 40 : 0) + n.degree * 4 + n.screen.scale * 20);
     }
-    const placed = reserved.slice(), next = new Set();
+    const hits = (list, box) => list.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+    // Slanted titles are compared with each other in their own, turned frame.
+    const placed = tilt ? [] : reserved.slice(), next = new Set();
     for (const n of [...score.keys()].sort((a, b) => score.get(b) - score.get(a))) {
-      if (next.size >= MAX_LABELS) break;
-      const big = n.tier === 0, font = (big ? '600 12px ' : '11px ') + this.font, text = n.label.length > 34 ? n.label.slice(0, 33) + '…' : n.label;
+      if (next.size >= (flat ? 300 : MAX_LABELS)) break;
+      const big = n.tier === 0, font = (big ? '600 12px ' : '11px ') + this.font;
+      let text = n.label.length > 34 ? n.label.slice(0, 33) + '…' : n.label;
       c.font = font;
       let w = this.widths.get(n);
       if (!w) this.widths.set(n, (w = c.measureText(text).width));
-      const { x, y, r } = n.screen, right = x + r + 6 + w < camera.width - 4, left = right ? x + r + 6 : x - r - 6 - w;
+      const { x, y, r } = n.screen, above = n === hovered || n === selected;
       if (x < 0 || x > camera.width || y < 0 || y > camera.height) continue;
+      const within = centred && n.slot.r && !above, room = within ? 2 * r - 6 : n.slot.room && !above ? n.slot.room * n.screen.scale : Infinity;
+      if (w > room) { // shorten it to fit in its disc or column, or wait for a closer look
+        const keep = Math.floor((text.length * (room - 6)) / w);
+        if (keep < 4) continue;
+        text = text.slice(0, keep).trimEnd() + '…';
+        w = c.measureText(text).width;
+      }
+      const right = x + r + 6 + w < camera.width - 4, left = within ? x - w / 2 : right || tilt ? x + r + 6 : x - r - 6 - w;
       const box = [left - 3, y - 8, left + w + 3, y + 8];
-      if (n !== hovered && n !== selected && placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
+      if (tilt) {
+        const u = x * cos + y * sin, v = y * cos - x * sin, end = [x + (r + 6 + w) * cos, y + (r + 6 + w) * sin];
+        box.splice(0, 4, u + r + 3, v - 7, u + r + 9 + w, v + 7);
+        if (!above && hits(reserved, [x, end[1], end[0], y])) continue;
+      }
+      if (!above && hits(placed, box)) continue;
       placed.push(box);
       next.add(n);
       const lit = !active || active.has(n) || n === hovered;
       c.globalAlpha = !lit ? 0.35 : big || active || n === hovered ? 1 : 0.8;
-      this.text(c, text, left, y + 4, { font, color: big ? '#ffe2b8' : undefined });
+      const style = { font, color: big ? '#ffe2b8' : undefined };
+      if (tilt) { c.save(); c.translate(x, y); c.rotate(tilt); this.text(c, text, r + 6, 4, style); c.restore(); }
+      else if (within) { c.fillStyle = '#1a1206'; c.fillText(text, left, y + 4); }
+      else this.text(c, text, left, y + 4, style);
     }
     this.labelled = next;
   }

@@ -1,5 +1,6 @@
-// An orbit camera with eased motion. Two scene types: seen from outside (orbit
-// and fly) or from inside a sphere (look around and change the field of view).
+// An orbit camera with eased motion. Three scene types: seen from outside (orbit
+// and fly), from inside a sphere (look around and change the field of view), or
+// flat and from the front (move and zoom).
 import { TAU, PI, clamp, normalize } from './math.js';
 
 export class Camera {
@@ -10,9 +11,11 @@ export class Camera {
   width = 1; height = 1;
 
   /** Frames a scene. `arrive` starts further out and glides in. */
-  frame(scene, { sectors, arrive, instant }) {
+  frame(scene, { sectors, box, arrive, instant }) {
     const c = scene.cam;
     this.inside = !!c.inside;
+    this.flat = !!c.flat;
+    if (this.flat) return this.fit(box, arrive);
     this.home = c.d * (sectors > 4 && c.wide ? c.wide : 1) * (this.width < this.height && !c.inside ? 1.3 : 1);
     this.following = this.look = null;
     this.goal = [0, 0, 0];
@@ -20,6 +23,18 @@ export class Camera {
     this.fov = c.fz || 1;
     this.pitch = c.pit;
     if (arrive) { this.yaw = c.yaw; this.target = [0, 0, 0]; this.distance = c.inside || instant ? this.home : this.home * 1.7; }
+  }
+
+  /** Frames a flat scene in the part of the page that the interface leaves free. */
+  fit([w, h], arrive) {
+    const small = this.width <= 760 || this.height <= 600, [left, right, top, bottom] = small ? [14, 14, 118, 104] : [170, 40, 84, 104];
+    this.fov = 1;
+    this.yaw = this.pitch = 0;
+    this.following = this.look = null;
+    const scale = Math.max(0.05, Math.min((this.width - left - right) / w, (this.height - top - bottom) / h));
+    this.home = this.goalDistance = (Math.min(this.width, this.height) * 1.15) / scale;
+    this.goal = [(right - left) / 2 / scale, (top - bottom) / 2 / scale, 0];
+    if (arrive) { this.target = this.goal.slice(); this.distance = this.home; }
   }
 
   flyTo(node) {
@@ -36,6 +51,7 @@ export class Camera {
   }
 
   rotate(dx, dy) {
+    if (this.flat) return this.pan(dx, dy);
     const k = this.inside ? -0.0028 / this.fov : 0.005;
     this.look = null;
     this.yaw -= dx * k;
@@ -51,7 +67,7 @@ export class Camera {
 
   zoom(k) {
     if (this.inside) { this.fov = clamp(this.fov * k, 0.45, 5); return; }
-    if (k > 1 && this.goalDistance <= 45) { // already there: keep going forward
+    if (k > 1 && this.goalDistance <= 45 && !this.flat) { // already there: keep going forward
       this.following = null;
       const f = this.forward();
       for (let i = 0; i < 3; i++) this.goal[i] += f[i] * 45;
@@ -63,7 +79,7 @@ export class Camera {
   fly(v, dt) {
     if (this.inside) return;
     this.following = null;
-    const s = Math.max(this.distance, 140) * dt * 0.9, f = this.forward(), right = [this.cy, 0, this.sy];
+    const s = Math.max(this.distance, 140) * dt * 0.9, f = this.flat ? [0, 1, 0] : this.forward(), right = [this.cy, 0, this.sy];
     for (let i = 0; i < 3; i++) this.goal[i] += (right[i] * v[0] + (i === 1 ? v[1] : 0) + f[i] * v[2]) * s;
   }
 
@@ -88,7 +104,7 @@ export class Camera {
       this.yaw += (this.look[0] - this.yaw) * slow;
       this.pitch += (this.look[1] - this.pitch) * slow;
       if (Math.hypot(this.look[0] - this.yaw, this.look[1] - this.pitch) < 0.002) this.look = null; else moving = true;
-    } else if (!this.following) this.yaw += drift * 0.025;
+    } else if (!this.following && !this.flat) this.yaw += drift * 0.025;
     this.cy = Math.cos(this.yaw); this.sy = Math.sin(this.yaw);
     this.cp = Math.cos(this.pitch); this.sp = Math.sin(this.pitch);
     this.focal = Math.min(this.width, this.height) * 1.15 * this.fov;

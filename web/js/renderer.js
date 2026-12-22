@@ -108,14 +108,14 @@ export class Renderer {
     // Two soft points per node: a wide halo in its colour and a small white core.
     const size = nodes.length * STRIDE * 2;
     if (!this.nodeData || this.nodeData.length < size) this.nodeData = new Float32Array(size);
-    const a = this.nodeData.fill(0);
+    const a = this.nodeData.fill(0), halo = scene.cam.halo || 5.5;
     let i = 0;
     for (const n of nodes) {
       if (!n.visible || (scene.cam.dark && n.kind === 'root')) continue;
       const c = RGB[colorOf(n)], dim = active ? (active.has(n) ? 1 : 0.12) : 1;
       for (const core of [false, true]) {
         a.set(n.world, i);
-        a.set(core ? [1, 0.95, 0.88, 0.9 * dim, n.radius * 1.5] : [c[0], c[1], c[2], 0.5 * dim * (n.tier === 0 ? 1.5 : 1), n.radius * 5.5], i + 8);
+        a.set(core ? [1, 0.95, 0.88, 0.9 * dim, n.radius * 1.5] : [c[0], c[1], c[2], 0.5 * dim * (n.tier === 0 ? 1.5 : 1), n.radius * halo], i + 8);
         i += STRIDE;
       }
     }

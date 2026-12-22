@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { SCENES } from '../web/js/scenes/index.js';
+import { ALL } from '../web/js/scenes/index.js';
 import { open, lit, pointOf } from './helpers.mjs';
 
-for (const scene of SCENES) {
+for (const scene of ALL) {
   test(`scene ${scene.id} opens and draws without errors`, async ({ page }) => {
     const problems = await open(page, scene.id === 'galaxy' ? 'atom' : 'galaxy');
     await page.getByRole('button', { name: scene.name, exact: true }).click();
@@ -125,4 +125,27 @@ test('a broken graph file gives a readable message', async ({ page }) => {
   await page.route('**/data/graph.json', (r) => r.fulfill({ json: { notes: [{ title: 'No id' }] } }));
   await page.goto('/');
   await expect(page.locator('#error')).toContainText('note 0 has no "id"');
+});
+
+test('a diagram stays flat: dragging moves it, clicking a stop selects it', async ({ page }) => {
+  const problems = await open(page, 'bus');
+  const camera = () => page.evaluate(() => { const c = window.secondBrain.view.camera; return { yaw: c.yaw, pitch: c.pitch, x: c.goal[0] }; });
+  const before = await camera();
+  await page.mouse.move(700, 440); await page.mouse.down(); await page.mouse.move(600, 440, { steps: 4 }); await page.mouse.up();
+  const after = await camera();
+  expect(after).toMatchObject({ yaw: 0, pitch: 0 });
+  expect(after.x).toBeGreaterThan(before.x + 50);
+  await page.getByRole('button', { name: 'Center' }).click();
+  const p = await pointOf(page, 'note:Product/Heron');
+  await page.mouse.click(p.x, p.y);
+  await expect(page.locator('#panel-title')).toHaveText('Heron');
+  expect(problems).toEqual([]);
+});
+
+test('turning the window tall rebuilds a diagram to fit', async ({ page }) => {
+  await open(page, 'columns');
+  const width = () => page.evaluate(() => { const x = window.secondBrain.graph.nodes.map((n) => n.slot.p[0]); return Math.max(...x) - Math.min(...x); });
+  expect(await width()).toBeGreaterThan(1200);
+  await page.setViewportSize({ width: 700, height: 1000 });
+  await expect.poll(width).toBeLessThan(1150);
 });

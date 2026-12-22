@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildGraph } from '../web/js/graph.js';
 import { rank, forceLayout } from '../web/js/layout.js';
-import { buildScene, buildSky, STRIDE } from '../web/js/builder.js';
-import { SCENES } from '../web/js/scenes/index.js';
+import { boxFor, buildScene, buildSky, STRIDE } from '../web/js/builder.js';
+import { DIAGRAMS, SCENES } from '../web/js/scenes/index.js';
 import { seeded } from '../web/js/math.js';
+import { sunflower } from '../web/js/scenes/diagrams.js';
 import { fixture } from './fixture.mjs';
 
 const reference = JSON.parse(readFileSync(new URL('./reference-geometry.json', import.meta.url)));
@@ -60,3 +61,59 @@ for (const [name, data] of Object.entries(shapes)) {
     }
   });
 }
+
+const crowd = { ...shapes, '2,000 notes in one folder': vault(1, 2000), '2,000 notes in nine folders': vault(9, 2000) };
+for (const [name, data] of Object.entries(crowd)) for (const portrait of [false, true]) {
+  test(`every diagram fits its ${portrait ? 'tall' : 'wide'} box, nothing on top of anything, with ${name}`, () => {
+    const graph = buildGraph(data), [w, h] = boxFor(portrait);
+    rank(graph);
+    for (const scene of DIAGRAMS) {
+      graph.nodes.forEach((n) => { n.slot = null; });
+      const buffer = buildScene(scene, graph, { random: seeded(1), density: 0.5, portrait });
+      assert.ok(buffer.every(Number.isFinite), `${scene.id}: particle with NaN`);
+      assert.ok(buffer.length / STRIDE < 60000, `${scene.id}: ${buffer.length / STRIDE} particles`);
+      const spots = new Set();
+      for (const n of graph.nodes) {
+        assert.ok(n.slot && n.slot.p.every(Number.isFinite), `${scene.id}: ${n.id} has no place`);
+        const [x, y, z] = n.slot.p;
+        assert.ok(Math.abs(x) <= w / 2 + 1 && Math.abs(y) <= h / 2 + 1 && z === 0, `${scene.id}: ${n.id} at ${n.slot.p}`);
+        const spot = `${x.toFixed(1)} ${y.toFixed(1)}`;
+        assert.ok(!spots.has(spot), `${scene.id}: ${n.id} sits on another node`);
+        spots.add(spot);
+        n.world = n.slot.p;
+      }
+      for (const e of graph.edges) for (const p of scene.bend(e.a, e.b, e.kind) || []) assert.ok(p.every(Number.isFinite), `${scene.id}: link with NaN`);
+    }
+  });
+}
+
+test('columns read in order: tags, folders, notes, missing notes', () => {
+  const graph = buildGraph(fixture());
+  rank(graph);
+  buildScene(DIAGRAMS.find((d) => d.id === 'columns'), graph, { random: seeded(1) });
+  const x = (test) => graph.nodes.filter(test).map((n) => n.slot.p[0]), kind = (k) => x((n) => n.kind === k);
+  assert.ok(Math.max(...kind('tag')) < Math.min(...kind('folder')));
+  assert.ok(Math.max(...kind('folder')) < Math.min(...x((n) => n.kind === 'note' && !n.home)));
+  assert.ok(Math.max(...kind('note')) < Math.min(...kind('missing')));
+});
+
+test('bus lines keep each folder on lines of its own', () => {
+  const graph = buildGraph(vault(5, 400));
+  rank(graph);
+  buildScene(DIAGRAMS.find((d) => d.id === 'bus'), graph, { random: seeded(1) });
+  const owner = new Map();
+  graph.nodes.forEach((n) => {
+    const y = n.slot.p[1].toFixed(1), line = n.tier > 1 ? n.kind : n.sector;
+    assert.equal(owner.get(y) ?? line, line, `${n.id} shares a line`);
+    owner.set(y, line);
+  });
+});
+
+test('discs inside a bubble never overlap', () => {
+  const random = seeded(3), discs = Array.from({ length: 900 }, () => ({ s: 6 + random() * 30 })).sort((a, b) => b.s - a.s);
+  const reach = sunflower(discs);
+  discs.forEach((a, i) => {
+    assert.ok(Math.hypot(a.x, a.y) + a.s <= reach + 1e-6);
+    for (const b of discs.slice(0, i)) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= a.s + b.s - 1e-6, `disc ${i}`);
+  });
+});

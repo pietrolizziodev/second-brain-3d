@@ -1,7 +1,7 @@
 // Panels, search and scene switching. Text from notes always goes through
 // textContent: a note can contain anything.
 import { KINDS, colorOf, fold, other, searchNodes } from './graph.js';
-import { GROUPS, SCENES } from './scenes/index.js';
+import { ALL, GROUPS } from './scenes/index.js';
 
 const $ = (s) => document.querySelector(s);
 function el(tag, props = {}, ...children) {
@@ -202,7 +202,7 @@ export function createUI(first, view, { openNotes }) {
   }
   function restore() {
     const [scene, note] = location.hash.slice(1).split('/');
-    const wanted = SCENES.find((s) => s.id === scene) || SCENES.find((s) => s.id === 'milky-way');
+    const wanted = ALL.find((s) => s.id === scene) || ALL.find((s) => s.id === 'milky-way');
     let node = null;
     try { node = note && graph.byId.get(decodeURIComponent(note)); } catch { /* malformed address: open without a note */ }
     if (wanted !== view.scene) { view.selected = null; setScene(wanted); }

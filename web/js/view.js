@@ -3,7 +3,7 @@
 import { TAU, seeded } from './math.js';
 import { KINDS, hopsFrom, other } from './graph.js';
 import { rank, forceLayout } from './layout.js';
-import { buildScene, buildSky } from './builder.js';
+import { boxFor, buildScene, buildSky } from './builder.js';
 import { Camera } from './camera.js';
 import { Renderer } from './renderer.js';
 import { Overlay } from './overlay.js';
@@ -58,19 +58,21 @@ export class View extends EventTarget {
   }
 
   get density() { return this.small ? 0.5 : 1; }
+  get portrait() { return this.camera.width < this.camera.height; }
   get webgl() { return !!this.renderer.gl; }
 
   setScene(scene) {
     this.scene = scene;
     this.hovered = null;
-    this.renderer.setScene(buildScene(scene, this.graph, { random: seeded(12345), density: this.density }));
+    this.built = this.portrait;
+    this.renderer.setScene(buildScene(scene, this.graph, { random: seeded(12345), density: this.density, portrait: this.portrait }));
     // Sizes were drawn for about 90 nodes; past that they shrink, or discs would hide the scene.
     const fit = Math.max(0.35, Math.min(1, Math.sqrt(90 / this.graph.nodes.length)));
     this.graph.nodes.forEach((n) => {
-      n.radius = (n.tier === 0 ? 1 : fit) * (KINDS[n.kind].size + Math.min(n.degree, 10) * 0.2) * scene.cam.ns;
+      n.radius = n.slot.r || Math.min(n.slot.max || Infinity, (n.tier === 0 ? 1 : fit) * (KINDS[n.kind].size + Math.min(n.degree, 10) * 0.2) * scene.cam.ns);
       place(n, this.time);
     });
-    this.camera.frame(scene, { sectors: this.graph.sectors, arrive: true, instant: this.reduced.matches });
+    this.camera.frame(scene, { sectors: this.graph.sectors, box: boxFor(this.portrait), arrive: true, instant: this.reduced.matches });
     this.wake();
   }
 
@@ -82,7 +84,7 @@ export class View extends EventTarget {
     this.wake();
   }
 
-  center() { this.camera.frame(this.scene, { sectors: this.graph.sectors }); this.wake(); }
+  center() { this.camera.frame(this.scene, { sectors: this.graph.sectors, box: boxFor(this.portrait) }); this.wake(); }
   zoom(k) { this.camera.zoom(k); this.wake(); }
   setPaused(paused) { this.paused = paused; this.wake(); }
   setHighlight(nodes) { this.highlight = nodes; this.wake(); }
@@ -178,6 +180,7 @@ export class View extends EventTarget {
     this.camera.width = w;
     this.camera.height = h;
     this.setRatio(Math.min(this.maxRatio, devicePixelRatio || 1));
+    if (this.scene && this.scene.cam.flat && this.built !== this.portrait) this.setScene(this.scene); // the phone was turned
     this.dispatchEvent(new Event('resize'));
     this.wake();
   }
