@@ -13,12 +13,24 @@ function el(tag, props = {}, ...children) {
 }
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
-export function createUI(graph, view) {
-  const { counts, nodes } = graph;
+export function createUI(first, view, { openNotes }) {
+  let graph, counts, nodes;
   const panel = $('#panel'), search = $('#search'), results = $('#results');
-  document.title = `${graph.name} · Second Brain 3D`;
-  $('#vault').textContent = graph.name;
-  $('#counts').textContent = `${plural(counts.notes, 'note')}, ${plural(counts.links, 'link')}`;
+
+  /** Fills the page with a graph; called again when the reader opens other notes. */
+  function setGraph(g) {
+    ({ counts, nodes } = graph = g);
+    // Browsers keep page titles in the history, and some send it to other devices.
+    document.title = g.opened ? 'Your notes · Second Brain 3D' : `${g.name} · Second Brain 3D`;
+    $('#vault').textContent = g.name;
+    $('#counts').textContent = `${plural(counts.notes, 'note')}, ${plural(counts.links, 'link')}`;
+    $('#titles').checked = !g.own;
+    panel.hidden = true;
+    clearSearch();
+    fillLegend();
+    if (view.scene) remember();
+    insets();
+  }
 
   /* scenes */
   const buttons = new Map();
@@ -42,9 +54,9 @@ export function createUI(graph, view) {
   }
 
   /* legend, doubling as filters */
-  ['folder', 'note', 'tag', 'missing'].forEach((kind) => {
+  const fillLegend = () => $('#legend').replaceChildren(...['folder', 'note', 'tag', 'missing'].flatMap((kind) => {
     const count = nodes.filter((n) => n.kind === kind).length;
-    if (!count) return;
+    if (!count) return [];
     const swatch = el('i', { className: kind === 'missing' ? 'hollow' : '', style: { '--c': KINDS[kind].color } });
     const b = el('button', { type: 'button', data: { kind } }, swatch, KINDS[kind].label, el('span', { textContent: count }));
     b.setAttribute('aria-pressed', 'true');
@@ -56,8 +68,8 @@ export function createUI(graph, view) {
       updateSearch();
       view.wake();
     };
-    $('#legend').append(b);
-  });
+    return b;
+  }));
 
   /* note panel */
   const row = (n, note) => el('li', {}, el('button', { type: 'button', onclick: () => select(n, true), data: { node: n.id } },
@@ -95,7 +107,7 @@ export function createUI(graph, view) {
   function insets() {
     const box = panel.getBoundingClientRect(), sheet = matchMedia('(max-width: 760px)').matches;
     view.setInsets(panel.hidden ? {} : sheet ? { bottom: box.height } : { right: box.width });
-    view.reserved = [...document.querySelectorAll('.title, .search, .group, .caption, #legend, .controls')].map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left - 4, r.top, r.right + 4, r.bottom]);
+    view.reserved = [...document.querySelectorAll('.title, .open, .search, .group, .caption, #legend, .controls')].map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left - 4, r.top, r.right + 4, r.bottom]);
   }
   view.addEventListener('resize', insets);
   new ResizeObserver(insets).observe(panel);
@@ -146,6 +158,27 @@ export function createUI(graph, view) {
     e.stopPropagation();
   };
 
+  /* the reader's own notes */
+  const notice = $('#notice');
+  function say(text) { notice.hidden = !text; notice.firstElementChild.textContent = text; }
+  notice.lastElementChild.onclick = () => say('');
+  $('#open-notes').onclick = async (e) => {
+    const button = e.currentTarget;
+    button.disabled = true;
+    say('');
+    try {
+      if (await openNotes(say)) say('These notes are in this page only. Reload it and they are gone.');
+    } catch (error) { say(error.message); }
+    button.disabled = false;
+  };
+
+  /* picture */
+  $('#save-image').onclick = () => view.snapshot({ titles: $('#titles').checked }).toBlob((blob) => {
+    const link = el('a', { href: URL.createObjectURL(blob), download: `second-brain-3d-${view.scene.id}.png` });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+  });
+
   /* controls */
   const pause = $('#pause');
   pause.onclick = () => { view.setPaused(!view.paused); pause.textContent = view.paused ? 'Play' : 'Pause'; };
@@ -164,7 +197,7 @@ export function createUI(graph, view) {
 
   /* the address keeps scene and note, so reload and bookmarks work */
   function remember() {
-    const note = view.selected ? '/' + encodeURIComponent(view.selected.id) : '';
+    const note = view.selected && !graph.opened ? '/' + encodeURIComponent(view.selected.id) : '';
     history.replaceState(null, '', location.pathname + location.search + '#' + view.scene.id + note);
   }
   function restore() {
@@ -176,7 +209,8 @@ export function createUI(graph, view) {
     if ((node || null) !== view.selected) select(node || null, true);
   }
   addEventListener('hashchange', restore);
+  setGraph(first);
   restore();
   insets();
-  return { select, setScene };
+  return { setGraph };
 }

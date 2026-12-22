@@ -3,6 +3,7 @@
 // same code runs behind `npm run import` and behind "Open your notes".
 import { parseNote } from './markdown.js';
 
+const AT_ONCE = 64; // files read together: one by one, a page would wait for a frame each time
 const SKIP = new Set(['node_modules']);
 const NOTE = /\.(md|markdown)$/i;
 const HOME = /^(?:\d+[ _-]*)?(?:index|home|start(?: here)?|readme|moc)$/i;
@@ -32,7 +33,7 @@ async function walk(entries, prefix, exclude, out) {
   return out;
 }
 
-/** `onProgress(done, total)` is called before each note is read and may return a promise. */
+/** `onProgress(done, total)` is called while reading and may return a promise. */
 export async function importFolder(root, { name, excerpts = true, exclude = [], onProgress } = {}) {
   const skip = new Set(exclude.map((p) => key(p.replace(/\\/g, '/').replace(/^\.?\/|\/$/g, ''))));
   const top = await root.entries(), obsidian = top.some((e) => e.entries && e.name === '.obsidian');
@@ -41,9 +42,13 @@ export async function importFolder(root, { name, excerpts = true, exclude = [], 
 
   const notes = [], byPath = new Map(), byName = new Map(), byAlias = new Map();
   const index = (map, k, n) => map.set(k, (map.get(k) || []).concat(n));
-  for (const { path: file, entry } of found.notes) {
-    if (onProgress) await onProgress(notes.length, found.notes.length);
-    const parsed = parseNote(await entry.text(), { excerpt: excerpts ? 320 : 0 });
+  let texts;
+  for (const [i, { path: file }] of found.notes.entries()) {
+    if (i % AT_ONCE === 0) {
+      if (onProgress) await onProgress(i, found.notes.length);
+      texts = await Promise.all(found.notes.slice(i, i + AT_ONCE).map((n) => n.entry.text()));
+    }
+    const parsed = parseNote(texts[i % AT_ONCE], { excerpt: excerpts ? 320 : 0 });
     const path = file.replace(NOTE, ''), slash = path.indexOf('/');
     const n = {
       ...parsed, file, path, id: byPath.has(key(path)) ? file.normalize('NFC') : path.normalize('NFC'),

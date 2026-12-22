@@ -50,3 +50,20 @@ test('phone: dragging turns the scene, pinching zooms', async ({ page }) => {
   await touch('touchStart', [180, 400], [220, 400]); await touch('touchMove', [100, 400], [300, 400]); await touch('touchEnd');
   expect((await camera()).goal).toBeLessThan(b.goal * 0.5);
 });
+
+test('phone: where only single files can be chosen, a message says so and the demo stays', async ({ page }) => {
+  // Older phones: the property exists, setting it does nothing.
+  await page.addInitScript(() => {
+    delete window.showDirectoryPicker;
+    Object.defineProperty(HTMLInputElement.prototype, 'webkitdirectory', { get: () => false, set() {} });
+  });
+  const problems = await open(page);
+  const [dialog] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Open your notes' }).tap()]);
+  await dialog.setFiles({ name: 'one.md', mimeType: 'text/markdown', buffer: Buffer.from('# One') });
+  await expect(page.locator('#notice')).toContainText('This browser cannot open a folder.');
+  await expect(page.locator('#vault')).toHaveText('Fennmoor');
+  const box = await page.locator('#notice').boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
+  expect(problems).toEqual([]);
+});

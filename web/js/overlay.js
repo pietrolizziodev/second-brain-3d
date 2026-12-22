@@ -10,12 +10,17 @@ export class Overlay {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.font = getComputedStyle(canvas).fontFamily;
+    this.forget();
+  }
+
+  /** Drops what was remembered about the nodes, for when others take their place. */
+  forget() {
     this.widths = new Map();
     this.labelled = new Set();
   }
 
   /** `pulse` maps nodes to hops from the selection; `pulseAt` is how many hops the signal has covered. */
-  draw({ nodes, edges, camera, ratio, time, scene, active, selected, hovered, pulse, pulseAt, sparks, background, reserved }) {
+  draw({ nodes, edges, camera, ratio, time, scene, active, selected, hovered, pulse, pulseAt, sparks, background, reserved, titles }) {
     const c = this.ctx;
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
     c.clearRect(0, 0, camera.width, camera.height);
@@ -74,8 +79,15 @@ export class Overlay {
       } else { c.fillStyle = colorOf(n); dot(x, y, r); c.fillStyle = '#fffaf0'; dot(x, y, r * 0.42); }
       if (n === selected || n === hovered) { c.globalAlpha = 1; c.strokeStyle = '#fff'; c.lineWidth = n === selected ? 1.6 : 1; c.beginPath(); c.arc(x, y, r + 4, 0, TAU); c.stroke(); }
     }
-    this.labels(shown, { active, selected, hovered, camera, reserved });
+    if (titles) this.labels(shown, { active, selected, hovered, camera, reserved });
     c.globalAlpha = 1;
+  }
+
+  /** Text with a dark edge, readable over anything. */
+  text(c, text, x, y, { font = '11px ' + this.font, align = 'left', color = '#f1f0ed' } = {}) {
+    c.font = font; c.textAlign = align;
+    c.lineWidth = 3; c.lineJoin = 'round'; c.strokeStyle = 'rgba(3,3,5,.85)'; c.strokeText(text, x, y);
+    c.fillStyle = color; c.fillText(text, x, y);
   }
 
   /** Most important first; a label that would cover another one is left out. */
@@ -102,8 +114,7 @@ export class Overlay {
       next.add(n);
       const lit = !active || active.has(n) || n === hovered;
       c.globalAlpha = !lit ? 0.35 : big || active || n === hovered ? 1 : 0.8;
-      c.lineWidth = 3; c.lineJoin = 'round'; c.strokeStyle = 'rgba(3,3,5,.85)'; c.strokeText(text, left, y + 4);
-      c.fillStyle = big ? '#ffe2b8' : '#f1f0ed'; c.fillText(text, left, y + 4);
+      this.text(c, text, left, y + 4, { font, color: big ? '#ffe2b8' : undefined });
     }
     this.labelled = next;
   }

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<!-- Holds wherever the page is hosted: it may load its own files and contact nobody else. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#030304">
 <meta name="description" content="A folder of Markdown notes, seen in 3D on your own computer.">
 <title>Second Brain 3D</title>
@@ -19,6 +21,10 @@
 
 <header>
   <div class="title"><h1 id="vault">Second Brain 3D</h1><p id="counts"></p></div>
+  <div class="open">
+    <button type="button" id="open-notes">Open your notes</button>
+    <p>Read in this page, never uploaded</p>
+  </div>
   <div class="search">
     <input id="search" type="search" placeholder="Find a note" aria-label="Find a note" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
     <kbd>/</kbd>
@@ -26,17 +32,25 @@
   </div>
 </header>
 
+<div id="notice" hidden><p role="status"></p><button type="button" aria-label="Dismiss">×</button></div>
+
 <nav id="scenes" aria-label="Scenes"></nav>
 
 <footer>
   <div class="caption"><h2 id="scene-name"></h2><p id="hint"></p></div>
-  <div id="legend" role="group" aria-label="Show or hide"></div>
-  <div class="controls">
-    <button type="button" id="show-legend" aria-expanded="false" aria-controls="legend">Legend</button>
-    <button type="button" id="pause">Pause</button>
-    <button type="button" id="center">Center</button>
-    <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-    <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+  <div class="tools">
+    <div id="legend" role="group" aria-label="Show or hide"></div>
+    <div class="controls">
+      <button type="button" id="save-image">Save image</button>
+      <label for="titles"><input type="checkbox" id="titles"><b></b><span><span class="with">with </span>titles</span></label>
+    </div>
+    <div class="controls">
+      <button type="button" id="show-legend" aria-expanded="false" aria-controls="legend">Legend</button>
+      <button type="button" id="pause">Pause</button>
+      <button type="button" id="center">Center</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+    </div>
   </div>
 </footer>
 

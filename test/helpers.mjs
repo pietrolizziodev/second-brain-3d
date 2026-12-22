@@ -1,15 +1,21 @@
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { expect } from '@playwright/test';
 
+export const at = (path) => fileURLToPath(new URL('../' + path, import.meta.url));
+
 /** Opens the app and collects everything that goes wrong in the console. */
-export async function open(page, hash = '', query = '') {
+export async function open(page, hash = '', query = '', base = 'http://127.0.0.1:4199/') {
   const problems = [];
   page.on('console', (m) => {
     // The GPU driver complains about the test's own screenshots, not about the page.
     if (['error', 'warning'].includes(m.type()) && !/GPU stall due to ReadPixels|software WebGL/i.test(m.text())) problems.push(m.text());
   });
   page.on('pageerror', (e) => problems.push(e.message));
-  page.on('request', (r) => { if (new URL(r.url()).host !== '127.0.0.1:4199') problems.push('request to ' + r.url()); });
-  await page.goto('/' + query + (hash && '#' + hash));
+  page.on('request', (r) => { if (!r.url().startsWith(base) && !r.url().startsWith('blob:' + new URL(base).origin)) problems.push('request to ' + r.url()); });
+  await page.goto(base + query + (hash && '#' + hash));
   await page.waitForFunction(() => window.secondBrain && window.secondBrain.view.frames > 1);
   return problems;
 }
@@ -39,4 +45,38 @@ export async function pointOf(page, id) {
   }, id);
   expect(point.hit, `${id} is covered by another node`).toBe(true);
   return point;
+}
+
+/** Hosts the web folder the way GitHub Pages does: under a sub-path, without any security header. */
+export async function hostStatic() {
+  const types = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml' };
+  const missing = [], server = createServer(async (req, res) => {
+    const path = new URL(req.url, 'http://x').pathname, inside = path.startsWith('/second-brain-3d/') && path.slice(17).replace(/^$/, 'index.html');
+    const body = inside && await readFile(at('web/' + inside)).catch(() => null);
+    if (!body) missing.push(path);
+    res.writeHead(body ? 200 : 404, { 'content-type': body ? types[inside.split('.').pop()] : 'text/plain' }).end(body || 'Not found');
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  return { url: `http://127.0.0.1:${server.address().port}/second-brain-3d/`, missing, close: () => server.close() };
+}
+
+/**
+ * Makes the folder dialog answer with a copy of `dir`. Nobody can click a system
+ * dialog in a test, so the copy sits in the browser's private storage: the page
+ * gets a real folder handle and reads real files.
+ */
+export async function answerWith(page, dir) {
+  const files = [];
+  for (const name of (await readdir(dir, { recursive: true })).sort()) if ((await stat(join(dir, name))).isFile()) files.push([name.split(/[\\/]/), await readFile(join(dir, name), 'utf8')]);
+  await page.evaluate(async ([name, files]) => {
+    const root = await (await navigator.storage.getDirectory()).getDirectoryHandle(name, { create: true });
+    await Promise.all(files.map(async ([path, text]) => {
+      let folder = root;
+      for (const part of path.slice(0, -1)) folder = await folder.getDirectoryHandle(part, { create: true });
+      const out = await (await folder.getFileHandle(path.at(-1), { create: true })).createWritable();
+      await out.write(text);
+      await out.close();
+    }));
+    window.showDirectoryPicker = async () => root;
+  }, [dir.split(/[\\/]/).filter(Boolean).pop(), files]);
 }

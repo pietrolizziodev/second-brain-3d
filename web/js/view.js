@@ -31,7 +31,6 @@ export class View extends EventTarget {
   constructor(stage, graph, { capture = false } = {}) {
     super();
     this.stage = stage;
-    this.graph = graph;
     this.capture = capture; // never rest, never lower the resolution: used to record the docs
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
     this.touch = matchMedia('(pointer: coarse)');
@@ -39,14 +38,23 @@ export class View extends EventTarget {
     this.maxRatio = 2;
     this.keys = new Set();
     this.pointers = new Map();
-    rank(graph);
-    forceLayout(graph);
     const [gl, overlay] = stage.querySelectorAll('canvas');
     this.renderer = new Renderer(gl, () => this.wake());
     this.overlay = new Overlay(overlay);
     this.renderer.setSky(buildSky({ random: seeded(12345), density: this.density }));
+    this.setGraph(graph);
     this.listen(overlay);
     this.resize();
+  }
+
+  /** Replaces the notes on show, keeping the scene. */
+  setGraph(graph) {
+    this.graph = graph;
+    this.selected = this.hovered = this.highlight = this.pulse = null;
+    rank(graph);
+    forceLayout(graph);
+    this.overlay.forget();
+    if (this.scene) this.setScene(this.scene);
   }
 
   get density() { return this.small ? 0.5 : 1; }
@@ -104,7 +112,7 @@ export class View extends EventTarget {
     if (!target && this.motion < 0.01) this.motion = 0;
     this.time += dt * this.motion;
 
-    const { nodes, edges } = this.graph, cam = this.camera;
+    const { nodes } = this.graph, cam = this.camera;
     if (this.keys.size) {
       const k = (a, b) => (this.keys.has(a) || this.keys.has(b) ? 1 : 0);
       cam.fly([k('d', 'arrowright') - k('a', 'arrowleft'), k('e') - k('q'), k('w', 'arrowup') - k('s', 'arrowdown')], dt);
@@ -112,18 +120,51 @@ export class View extends EventTarget {
     }
     for (const n of nodes) place(n, this.time);
     const moving = cam.update(dt, { drift: this.pointers.size ? 0 : dt * this.motion, instant: still });
-    let active = this.highlight;
-    if (!active && this.selected) active = new Set([this.selected, ...this.selected.edges.map((e) => other(e, this.selected))]);
-    const pulseAt = this.pulse ? (now - this.pulse.from) * HOPS_PER_SECOND : 0;
-    if (this.pulse && pulseAt > this.pulse.last) this.pulse = null;
-
-    const common = { time: this.time, camera: cam, ratio: this.ratio, scene: this.scene, nodes, active };
-    this.renderer.draw(common);
-    this.overlay.draw({ ...common, edges, selected: this.selected, hovered: this.hovered, pulse: this.pulse && this.pulse.hops, pulseAt, sparks: !still, reserved: this.reserved, background: !this.renderer.ready });
+    this.pulseAt = this.pulse ? (now - this.pulse.from) * HOPS_PER_SECOND : 0;
+    if (this.pulse && this.pulseAt > this.pulse.last) this.pulse = null;
+    this.paint();
 
     if (this.motion || moving || this.pulse || now < this.drawUntil) requestAnimationFrame(this.frame);
     else { this.running = false; this.dispatchEvent(new Event('rest')); }
   };
+
+  /** Draws the current moment on both canvases. */
+  paint({ titles = true, reserved = this.reserved } = {}) {
+    const { nodes, edges } = this.graph;
+    let active = this.highlight;
+    if (!active && this.selected) active = new Set([this.selected, ...this.selected.edges.map((e) => other(e, this.selected))]);
+    const common = { time: this.time, camera: this.camera, ratio: this.ratio, scene: this.scene, nodes, active };
+    this.renderer.draw(common);
+    this.overlay.draw({ ...common, edges, titles, reserved, selected: this.selected, hovered: this.hovered, pulse: this.pulse && this.pulse.hops, pulseAt: this.pulseAt, sparks: !this.reduced.matches, background: !this.renderer.ready });
+  }
+
+  /** The current moment as one canvas: sharp, centred and without the interface. */
+  snapshot({ titles }) {
+    const { ratio, camera, hovered } = this, { shift, width, height } = camera, canvas = document.createElement('canvas');
+    this.setRatio(Math.max(2, ratio));
+    camera.shift = [0, 0];
+    this.hovered = null;
+    this.paint({ titles, reserved: [[width - 130, height - 32, width, height]] });
+    canvas.width = this.renderer.canvas.width;
+    canvas.height = this.renderer.canvas.height;
+    const c = canvas.getContext('2d');
+    // Copied at once: a browser may clear a WebGL canvas as soon as this task ends.
+    if (this.renderer.ready) c.drawImage(this.renderer.canvas, 0, 0);
+    c.drawImage(this.overlay.canvas, 0, 0);
+    c.scale(this.ratio, this.ratio);
+    this.overlay.text(c, 'Second Brain 3D', width - 14, height - 14, { align: 'right', color: '#a9a7a1' });
+    Object.assign(this, { hovered });
+    camera.shift = shift;
+    this.setRatio(ratio);
+    this.paint();
+    return canvas;
+  }
+
+  setRatio(ratio) {
+    this.ratio = ratio;
+    const { width, height } = this.camera;
+    for (const c of [this.renderer.canvas, this.overlay.canvas]) { c.width = Math.round(width * ratio); c.height = Math.round(height * ratio); }
+  }
 
   /** Steps the resolution down once if the machine cannot keep up. */
   adapt(elapsed) {
@@ -134,10 +175,9 @@ export class View extends EventTarget {
 
   resize() {
     const box = this.stage.getBoundingClientRect(), w = Math.max(1, box.width), h = Math.max(1, box.height);
-    this.ratio = Math.min(this.maxRatio, devicePixelRatio || 1);
     this.camera.width = w;
     this.camera.height = h;
-    this.stage.querySelectorAll('canvas').forEach((c) => { c.width = Math.round(w * this.ratio); c.height = Math.round(h * this.ratio); });
+    this.setRatio(Math.min(this.maxRatio, devicePixelRatio || 1));
     this.dispatchEvent(new Event('resize'));
     this.wake();
   }
