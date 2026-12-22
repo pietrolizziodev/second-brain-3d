@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { importVault } from '../lib/import.mjs';
-import { parseNote } from '../lib/markdown.mjs';
+import { parseNote } from '../web/js/markdown.js';
 import { buildGraph } from '../web/js/graph.js';
 
 const run = promisify(execFile), root = fileURLToPath(new URL('..', import.meta.url));
