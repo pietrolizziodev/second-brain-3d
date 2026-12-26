@@ -3,10 +3,15 @@ import { open, lit, pointOf } from './helpers.mjs';
 
 test('phone: nothing overflows and controls are big enough to tap', async ({ page }) => {
   const problems = await open(page);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  // Compared with the size of the phone, not with innerWidth: a page that is too wide makes innerWidth grow with it.
+  const { width } = page.viewportSize();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   for (const b of await page.locator('button:visible, input:visible').all()) {
-    const box = await b.boundingBox();
-    expect(box.height, await b.textContent()).toBeGreaterThanOrEqual(40);
+    const box = await b.boundingBox(), name = await b.evaluate((e) => e.textContent.trim() || e.ariaLabel || e.id);
+    expect(box.height, name).toBeGreaterThanOrEqual(40);
+    if (await b.evaluate((e) => !!e.closest('nav'))) continue; // the scene bar scrolls sideways on purpose
+    expect(box.x, name).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width, name).toBeLessThanOrEqual(width);
   }
   expect((await lit(page)).share).toBeGreaterThan(0.004);
   expect(problems).toEqual([]);
