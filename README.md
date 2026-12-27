@@ -5,28 +5,30 @@
 ![Flying towards a black hole made of notes, then the same notes as a galaxy, then one note open with its links lit](docs/demo.webp)
 
 <!-- The demo address works once GitHub Pages is switched on: Settings > Pages > Source: GitHub Actions, then run the "pages" workflow by hand. -->
-**[Open the demo](https://pietrolizziodev.github.io/second-brain-3d/)**, or run it yourself with [Node.js](https://nodejs.org) 22 or newer:
+**[Open the demo](https://pietrolizziodev.github.io/second-brain-3d/)**, or run it yourself with [Node.js](https://nodejs.org) 22 or newer. One command, with your notes:
 
 ```sh
-git clone https://github.com/pietrolizziodev/second-brain-3d.git
-cd second-brain-3d
-npm start
+npx github:pietrolizziodev/second-brain-3d "/path/to/your/notes"
 ```
 
-Then open http://localhost:4173. There is nothing to install or build. The notes you see belong to Fennmoor, an invented maker of cargo bikes.
+Then open http://localhost:4173. Leave the path out to see the demo: its notes belong to Fennmoor, an invented maker of cargo bikes. Ctrl+C stops it.
 
 ## Use your own notes
 
 **In the page.** Press **Open your notes** and choose a folder. The page reads it and draws it. Reload, and it is gone.
 
-**From the terminal**, to find your notes there every time you start:
+**From the terminal**, with the command above.
+
+**From a copy of the project**, to find your notes there every time you start:
 
 ```sh
+git clone https://github.com/pietrolizziodev/second-brain-3d.git
+cd second-brain-3d
 npm run import -- "/path/to/your/notes"
 npm start
 ```
 
-Run the import again when your notes change. Both ways use the same code and give the same map.
+There is nothing to install or build. Run the import again when your notes change. All three ways use the same code and give the same map.
 
 Obsidian vaults work as they are, and so does any folder of `.md` files. The importer reads:
 
@@ -38,11 +40,28 @@ Links that lead nowhere are drawn as hollow rings, yellow to red the more notes 
 
 Notes in another format? [docs/FORMAT.md](docs/FORMAT.md) describes the JSON file; write it with any tool.
 
+## Use it in your own system
+
+| You have | Do this |
+| --- | --- |
+| A wiki, a database, bookmarks, a CRM | Write one JSON file in [this shape](docs/FORMAT.md) and run `npx github:pietrolizziodev/second-brain-3d --graph map.json`. Only an `id` and a `title` are required. Reload the page when the file changes |
+| A website or an intranet | Copy the `web` folder to any static host and replace `web/data/graph.json` with your file. No server code, no build. Whoever can open the page can read that file, so put it behind the same login as the notes |
+| A page of your own | Host `web` as above, then `<iframe src="/map/" style="width:100%;height:600px;border:0"></iframe>`. The local server refuses frames on purpose, a static host does not |
+| A Node.js script | `npm install github:pietrolizziodev/second-brain-3d`, then use the importer as below |
+
+```js
+import { writeFile } from 'node:fs/promises';
+import { importVault } from 'second-brain-3d';
+
+const { graph } = await importVault('/path/to/notes', { exclude: ['Private'], excerpts: false });
+await writeFile('web/data/graph.json', JSON.stringify(graph));
+```
+
 ## Privacy
 
 - Nothing is uploaded. The page may load its own files and is not allowed to contact any other address. That rule is part of the page, so it holds on the online demo too.
 - Notes opened in the page stay in its memory. They are not saved, and neither the address nor the tab title mentions them.
-- The terminal importer only reads your folder. It writes `vault/graph.json`, which git ignores.
+- The terminal only reads your folder. `npm run import` writes `vault/graph.json`, which git ignores; the one-line command uses a temporary file and deletes it when you stop.
 - The local server answers this computer only, unless you start it with `--lan`.
 - **Save image** hides the titles when the notes are your own, unless you tick the box.
 
@@ -62,6 +81,8 @@ There are 16 views of the same notes: 13 scenes in 3D and three flat diagrams. A
 | | |
 | --- | --- |
 | `npm start` | Show your imported notes, or the demo if there are none |
+| `npm start -- "/path"` | Show a folder without importing it |
+| `npm start -- --graph map.json` | Show a file made by your own tool |
 | `npm start -- --demo` | Show the demo even if you have imported notes |
 | `npm start -- --port 5000` | Use another port |
 | `npm start -- --lan` | Let other devices on your network open the map while it runs |

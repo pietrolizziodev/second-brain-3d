@@ -40,4 +40,4 @@ The app reads one JSON file, `data/graph.json`. The importer writes it from a Ma
 
 Limits: 8 folders have a place of their own and smaller ones share the eighth; the 48 most used tags and the 60 most wanted missing notes are drawn. Everything else is still in the note panel.
 
-To use a file you made yourself, save it as `vault/graph.json` and run `npm start`.
+To use a file you made yourself, run `npm start -- --graph map.json`, or save it as `vault/graph.json` and run `npm start`.

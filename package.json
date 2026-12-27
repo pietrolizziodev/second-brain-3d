@@ -6,6 +6,9 @@
   "author": "Pietro Lizzio",
   "license": "MIT",
   "type": "module",
+  "bin": { "second-brain-3d": "bin/serve.mjs" },
+  "exports": { ".": "./lib/import.mjs" },
+  "files": ["bin", "lib", "web", "docs/FORMAT.md", "THIRD_PARTY_NOTICES.md"],
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "node bin/serve.mjs",
