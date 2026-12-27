@@ -124,7 +124,7 @@ How it works, what I chose and discarded, and what I measured: [docs/DESIGN.md](
 
 ## Author
 
-Pietro Lizzio, software developer. Built with Claude Code. Questions or problems: [open an issue](https://github.com/pietrolizziodev/second-brain-3d/issues).
+Pietro Lizzio, software developer: [LinkedIn](https://www.linkedin.com/in/pl-dev). Built with Claude Code. Questions or problems: [open an issue](https://github.com/pietrolizziodev/second-brain-3d/issues).
 
 Another project of mine: [agent-office-3d](https://github.com/pietrolizziodev/agent-office-3d).
 
